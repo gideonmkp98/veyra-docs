@@ -33,44 +33,44 @@ Implementeer de `Game`-trait met een `update`- en `draw`-methode en start het ve
 ```rust
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use veyra::{Canvas, Game, Input, Key, WindowConfig, run_game};
+use veyra::{Canvas, Color, Game, Input, Key, Vec2, WindowConfig, run_game};
 
 struct MijnGame {
-    speler_x: f32,
-    speler_y: f32,
+    speler_pos: Vec2,
 }
 
 impl MijnGame {
     fn new() -> Self {
         Self {
-            speler_x: 460.0,
-            speler_y: 300.0,
+            speler_pos: Vec2::new(460.0, 300.0),
         }
     }
 }
 
 impl Game for MijnGame {
     fn update(&mut self, dt: f32, input: &Input) {
-        let snelheid = 240.0;
+        let mut dir = Vec2::ZERO;
 
         if input.is_key_down(Key::A) || input.is_key_down(Key::Left) {
-            self.speler_x -= snelheid * dt;
+            dir += Vec2::LEFT;
         }
         if input.is_key_down(Key::D) || input.is_key_down(Key::Right) {
-            self.speler_x += snelheid * dt;
+            dir += Vec2::RIGHT;
         }
         if input.is_key_down(Key::W) || input.is_key_down(Key::Up) {
-            self.speler_y -= snelheid * dt;
+            dir += Vec2::UP;
         }
         if input.is_key_down(Key::S) || input.is_key_down(Key::Down) {
-            self.speler_y += snelheid * dt;
+            dir += Vec2::DOWN;
         }
+
+        self.speler_pos += dir.normalized() * 240.0 * dt;
     }
 
     fn draw(&mut self, canvas: &mut Canvas) {
-        canvas.clear(0x101727);
-        canvas.fill_rect(self.speler_x, self.speler_y, 40.0, 40.0, 0x70F4DA);
-        canvas.stroke_rect(self.speler_x, self.speler_y, 40.0, 40.0, 2.0, 0xE5F3FF);
+        canvas.clear(Color::hex(0x101727));
+        canvas.fill_rect(self.speler_pos.x, self.speler_pos.y, 40.0, 40.0, Color::hex(0x70F4DA));
+        canvas.stroke_rect(self.speler_pos.x, self.speler_pos.y, 40.0, 40.0, 2.0, Color::hex(0xE5F3FF));
     }
 }
 

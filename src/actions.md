@@ -18,7 +18,7 @@ Je kunt een eigen `enum` gebruiken als actie-type (aanrader: type-veilig, de com
 Dankzij `Binding` kun je **`Key` en `MouseButton` door elkaar** aan dezelfde actie koppelen:
 
 ```rust
-use veyra::{Canvas, Game, Input, InputMap, Key, MouseButton};
+use veyra::{Canvas, Color, Game, Input, InputMap, Key, MouseButton, Rect, Vec2};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 enum FarmAction {
@@ -31,8 +31,7 @@ enum FarmAction {
 
 struct SpelerMetInputMap {
     controls: InputMap<FarmAction>,
-    x: f32,
-    y: f32,
+    pos: Vec2,
 }
 
 impl SpelerMetInputMap {
@@ -52,13 +51,16 @@ impl SpelerMetInputMap {
             .bind(FarmAction::UseTool, Key::Space)
             .bind(FarmAction::UseTool, MouseButton::Left);
 
-        Self { controls, x: 400.0, y: 300.0 }
+        Self {
+            controls,
+            pos: Vec2::new(400.0, 300.0),
+        }
     }
 }
 
 impl Game for SpelerMetInputMap {
     fn update(&mut self, dt: f32, input: &Input) {
-        let (dx, dy) = self.controls.axis_2d(
+        let dir = self.controls.axis_vec2(
             input,
             FarmAction::MoveLeft,
             FarmAction::MoveRight,
@@ -66,9 +68,7 @@ impl Game for SpelerMetInputMap {
             FarmAction::MoveDown,
         );
 
-        let snelheid = 240.0;
-        self.x += dx * snelheid * dt;
-        self.y += dy * snelheid * dt;
+        self.pos += dir * 240.0 * dt;
 
         if self.controls.is_just_pressed(input, FarmAction::UseTool) {
             // Schoffel of gieter gebruiken!
@@ -76,8 +76,8 @@ impl Game for SpelerMetInputMap {
     }
 
     fn draw(&mut self, canvas: &mut Canvas) {
-        canvas.clear(0x101727);
-        canvas.fill_rect(self.x - 16.0, self.y - 16.0, 32.0, 32.0, 0x70F4DA);
+        canvas.clear(Color::hex(0x101727));
+        canvas.fill_bounds(Rect::centered(self.pos, Vec2::splat(32.0)), Color::hex(0x70F4DA));
     }
 }
 ```
@@ -102,14 +102,13 @@ Helemaal zonder `RefCell` of globale `ServiceLocator`!
 
 ```rust
 use veyra::{
-    Canvas, Command, CommandId, Commands, Game, Input, Key, MouseButton, Trigger,
+    Canvas, Color, Command, CommandId, Commands, Game, Input, Key, MouseButton, Trigger, Vec2,
 };
 
 struct FarmWorld {
-    player_x: f32,
-    player_y: f32,
+    player_pos: Vec2,
     selected_tool: usize,
-    tilled_spots: Vec<(f32, f32)>,
+    tilled_spots: Vec<Vec2>,
     show_debug: bool,
 }
 
@@ -149,7 +148,7 @@ impl FarmDemo {
 
         // 2. Closure op een named action (vuurt max 1x per frame, ook als Spatie + Klik tegelijk gaan!)
         commands.on_action("till_soil", Trigger::JustPressed, |world, _dt, _input| {
-            world.tilled_spots.push((world.player_x, world.player_y));
+            world.tilled_spots.push(world.player_pos);
         });
 
         // 3. Echte Command-structs direct op hotbar-toetsen 1, 2, 3
@@ -164,8 +163,7 @@ impl FarmDemo {
 
         Self {
             world: FarmWorld {
-                player_x: 480.0,
-                player_y: 320.0,
+                player_pos: Vec2::new(480.0, 320.0),
                 selected_tool: 0,
                 tilled_spots: Vec::new(),
                 show_debug: false,
@@ -179,15 +177,14 @@ impl FarmDemo {
 impl Game for FarmDemo {
     fn update(&mut self, dt: f32, input: &Input) {
         // Continue beweging via de ingebouwde InputMap van Commands:
-        let (dx, dy) = self.commands.map().axis_2d(
+        let dir = self.commands.map().axis_vec2(
             input,
             "move_left",
             "move_right",
             "move_up",
             "move_down",
         );
-        self.world.player_x += dx * 220.0 * dt;
-        self.world.player_y += dy * 220.0 * dt;
+        self.world.player_pos += dir * 220.0 * dt;
 
         // Discrete acties uitvoeren via het Command Pattern:
         self.commands.dispatch(&mut self.world, dt, input);
@@ -199,18 +196,31 @@ impl Game for FarmDemo {
     }
 
     fn draw(&mut self, canvas: &mut Canvas) {
-        canvas.clear(0x101727);
+        canvas.clear(Color::hex(0x101727));
 
-        for &(tx, ty) in &self.world.tilled_spots {
-            canvas.fill_rect(tx - 14.0, ty - 14.0, 28.0, 28.0, 0x5C3D2E);
+        for &spot in &self.world.tilled_spots {
+            canvas.fill_rect(spot.x - 14.0, spot.y - 14.0, 28.0, 28.0, Color::hex(0x5C3D2E));
         }
 
-        let tool_colors = [0x70F4DA, 0xF4D887, 0xAA8CFF];
+        let tool_colors = [Color::hex(0x70F4DA), Color::hex(0xF4D887), Color::hex(0xAA8CFF)];
         let color = tool_colors[self.world.selected_tool];
-        canvas.fill_rect(self.world.player_x - 12.0, self.world.player_y - 12.0, 24.0, 24.0, color);
+        canvas.fill_rect(
+            self.world.player_pos.x - 12.0,
+            self.world.player_pos.y - 12.0,
+            24.0,
+            24.0,
+            color,
+        );
 
         if self.world.show_debug {
-            canvas.stroke_rect(8.0, 8.0, canvas.width as f32 - 16.0, canvas.height as f32 - 16.0, 2.0, 0xF5AE8E);
+            canvas.stroke_rect(
+                8.0,
+                8.0,
+                canvas.width as f32 - 16.0,
+                canvas.height as f32 - 16.0,
+                2.0,
+                Color::hex(0xF5AE8E),
+            );
         }
     }
 }

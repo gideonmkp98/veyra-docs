@@ -36,7 +36,7 @@ let benchmark_config = WindowConfig::new("Benchmark", 960, 640)
 Gebruik `run_game` wanneer je game beweegt, tijd (`dt`) bijhoudt of op toetsenbord en muis reageert via de `Game`-trait:
 
 ```rust
-use veyra::{Canvas, Game, Input, Key, WindowConfig, run_game};
+use veyra::{Canvas, Color, Game, Input, Key, WindowConfig, run_game};
 
 struct MijnSpel {
     gepauzeerd: bool,
@@ -51,7 +51,11 @@ impl Game for MijnSpel {
     }
 
     fn draw(&mut self, canvas: &mut Canvas) {
-        let achtergrond = if self.gepauzeerd { 0x2A1E35 } else { 0x101727 };
+        let achtergrond = if self.gepauzeerd {
+            Color::hex(0x2A1E35)
+        } else {
+            Color::hex(0x101727)
+        };
         canvas.clear(achtergrond);
     }
 }
@@ -68,13 +72,13 @@ fn main() {
 Wil je alleen snel uitproberen hoe iets op het `Canvas` getekend wordt zonder eerst een eigen `struct` en `impl Game` aan te maken? Gebruik dan `run_window`:
 
 ```rust
-use veyra::{WindowConfig, run_window};
+use veyra::{Color, WindowConfig, run_window};
 
 fn main() {
     run_window(WindowConfig::new("Canvas Studie", 640, 480), |canvas| {
-        canvas.clear(0x080D17);
-        canvas.fill_rect(80.0, 80.0, 200.0, 120.0, 0xAA8CFF);
-        canvas.stroke_rect(80.0, 80.0, 200.0, 120.0, 3.0, 0xE5F3FF);
+        canvas.clear(Color::hex(0x080D17));
+        canvas.fill_rect(80.0, 80.0, 200.0, 120.0, Color::hex(0xAA8CFF));
+        canvas.stroke_rect(80.0, 80.0, 200.0, 120.0, 3.0, Color::hex(0xE5F3FF));
     });
 }
 ```

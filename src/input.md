@@ -29,8 +29,10 @@ De module `veyra::input` levert elk frame een `&Input` aan `Game::update(dt, inp
 | `input.is_mouse_down(button)` | `bool` | Muisknop wordt ingedrukt gehouden |
 | `input.is_mouse_just_pressed(button)` | `bool` | Muisknop is dit frame net aangeklikt |
 | `input.is_mouse_just_released(button)` | `bool` | Muisknop is dit frame net losgelaten |
+| `input.mouse_vec()` | `Vec2` | Huidige cursorpositie als [`Vec2`](./math_and_color.md) |
 | `input.mouse_pos()` | `(f32, f32)` | Huidige `(x, y)` cursorpositie in canvas-pixels |
 | `input.mouse_x()` / `input.mouse_y()` | `f32` | Losse X- of Y-coördinaat van de cursor |
+| `input.scroll_vec()` | `Vec2` | Scroll-hoeveelheid dit frame als [`Vec2`](./math_and_color.md) |
 | `input.scroll_delta()` | `(f32, f32)` | Scroll-hoeveelheid `(dx, dy)` in **dit frame** (werkt op muiswiel én macOS trackpad) |
 | `input.scroll_y()` | `f32` | Verticale scroll dit frame (`> 0.0` omhoog, `< 0.0` omlaag) |
 
@@ -41,31 +43,24 @@ De module `veyra::input` levert elk frame een `&Input` aan `Game::update(dt, inp
 ## Voorbeeld: Directe `WASD`, muisklik en hotbar-scroll
 
 ```rust
-use veyra::{Canvas, Game, Input, Key, MouseButton};
+use veyra::{Canvas, Color, Game, Input, Key, MouseButton, Rect, Vec2};
 
 struct DirectInputVoorbeeld {
-    x: f32,
-    y: f32,
+    pos: Vec2,
     hotbar_slot: i32, // 0..9
-    doel_marker: Option<(f32, f32)>,
+    doel_marker: Option<Vec2>,
 }
 
 impl Game for DirectInputVoorbeeld {
     fn update(&mut self, dt: f32, input: &Input) {
-        // 1. Directe WASD-beweging met diagonale normalisatie
-        let mut dx: f32 = 0.0;
-        let mut dy: f32 = 0.0;
-        if input.is_key_down(Key::A) { dx -= 1.0; }
-        if input.is_key_down(Key::D) { dx += 1.0; }
-        if input.is_key_down(Key::W) { dy -= 1.0; }
-        if input.is_key_down(Key::S) { dy += 1.0; }
+        // 1. Directe WASD-beweging met diagonale normalisatie via Vec2
+        let mut dir = Vec2::ZERO;
+        if input.is_key_down(Key::A) { dir += Vec2::LEFT; }
+        if input.is_key_down(Key::D) { dir += Vec2::RIGHT; }
+        if input.is_key_down(Key::W) { dir += Vec2::UP; }
+        if input.is_key_down(Key::S) { dir += Vec2::DOWN; }
 
-        let lengte = (dx * dx + dy * dy).sqrt();
-        if lengte > 0.0 {
-            let snelheid = 220.0;
-            self.x += (dx / lengte) * snelheid * dt;
-            self.y += (dy / lengte) * snelheid * dt;
-        }
+        self.pos += dir.normalized() * 220.0 * dt;
 
         // 2. Hotbar wisselen met het muiswiel
         if input.scroll_y() > 0.0 {
@@ -76,16 +71,16 @@ impl Game for DirectInputVoorbeeld {
 
         // 3. Klikken plaatst een marker op de muispositie
         if input.is_mouse_just_pressed(MouseButton::Left) {
-            self.doel_marker = Some(input.mouse_pos());
+            self.doel_marker = Some(input.mouse_vec());
         }
     }
 
     fn draw(&mut self, canvas: &mut Canvas) {
-        canvas.clear(0x101727);
-        if let Some((mx, my)) = self.doel_marker {
-            canvas.stroke_rect(mx - 8.0, my - 8.0, 16.0, 16.0, 2.0, 0xF4D887);
+        canvas.clear(Color::hex(0x101727));
+        if let Some(marker) = self.doel_marker {
+            canvas.stroke_bounds(Rect::centered(marker, Vec2::splat(16.0)), 2.0, Color::hex(0xF4D887));
         }
-        canvas.fill_rect(self.x - 16.0, self.y - 16.0, 32.0, 32.0, 0x70F4DA);
+        canvas.fill_bounds(Rect::centered(self.pos, Vec2::splat(32.0)), Color::hex(0x70F4DA));
     }
 }
 ```

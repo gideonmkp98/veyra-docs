@@ -23,6 +23,8 @@ Project Veyra/
 ├── veyra/               # De Veyra Engine library-crate
 │   └── src/
 │       ├── lib.rs       # Publieke API re-exports
+│       ├── color.rs     # Color (RGB/RGBA/hex + snelle alpha-blending)
+│       ├── math.rs      # Vec2, Rect & Region geometrie-primitieven
 │       ├── canvas.rs    # Software pixelbuffer & 2D-primitieven
 │       ├── window.rs    # WindowConfig, OS-surface & run_window
 │       ├── game.rs      # Game-trait, dt-klok & 60 FPS game-loop

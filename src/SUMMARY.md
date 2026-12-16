@@ -10,6 +10,7 @@
 # Kernmodules
 
 - [Venster & Configuratie](./window.md)
+- [Math & Color](./math_and_color.md)
 - [Canvas & Tekenen](./canvas.md)
 - [Input: Basis (Hardware)](./input.md)
 - [Input: Actions & Commands](./actions.md)

@@ -1,0 +1,55 @@
+name: Deploy Veyra documentation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout documentation
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build with mdBook
+        shell: bash
+        env:
+          MDBOOK_VERSION: 0.5.4
+        run: |
+          set -euo pipefail
+          bin="$RUNNER_TEMP/mdbook-bin"
+          mkdir -p "$bin"
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar --extract --gzip --directory "$bin"
+          "$bin/mdbook" build
+          test -s book/index.html
+          test -s book/quickstart.html
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: book
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

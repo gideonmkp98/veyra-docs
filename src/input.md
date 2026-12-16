@@ -1,0 +1,91 @@
+# Input: Basis (Hardware)
+
+De module `veyra::input` levert elk frame een `&Input` aan `Game::update(dt, input)`. Dit is de onderste, directe laag van het input-systeem: ideaal voor snelle checks, muiscoördinaten en het scrollwiel.
+
+> Zoek je rebindable actie-namen, genormaliseerde `WASD`-assen of het Command Pattern? Bekijk dan het volgende hoofdstuk: **[Input: Actions & Commands](./actions.md)**. Beide lagen zijn ook gewoon tegelijk te gebruiken!
+
+---
+
+## Beschikbare types
+
+- **`Key`**: Eigen toetsenbord-enum (`Key::A` t/m `Key::Z`, `Digit0`..`Digit9`, `Up`/`Down`/`Left`/`Right`, `Space`, `Enter`, `Escape`, `Tab`, `Backspace`, `Delete`, `Minus`, `Equal`, `ShiftLeft`/`Right`, `ControlLeft`/`Right`, `AltLeft`/`Right`, `F1`..`F12`).
+- **`MouseButton`**: `Left`, `Right`, `Middle`, `Back`, `Forward`.
+- **`Input`**: Houdt de actuele én per-frame status bij.
+
+---
+
+## Overzicht van `Input`-methodes
+
+### Toetsenbord
+| Methode | Wanneer `true`? | Typisch gebruik |
+|---|---|---|
+| `input.is_key_down(key)` | Zolang de toets ingedrukt blijft | Lopen, sprinten, opladen |
+| `input.is_key_just_pressed(key)` | **Alleen in het 1e frame** dat je hem indrukt (negeert OS key-repeat!) | Springen, menu openen, tool slaan |
+| `input.is_key_just_released(key)` | **Alleen in het frame** dat je hem loslaat | Opgeladen gieter/boog loslaten |
+
+### Muis & Scrollwiel
+| Methode | Terugkeerwaarde | Beschrijving |
+|---|---|---|
+| `input.is_mouse_down(button)` | `bool` | Muisknop wordt ingedrukt gehouden |
+| `input.is_mouse_just_pressed(button)` | `bool` | Muisknop is dit frame net aangeklikt |
+| `input.is_mouse_just_released(button)` | `bool` | Muisknop is dit frame net losgelaten |
+| `input.mouse_pos()` | `(f32, f32)` | Huidige `(x, y)` cursorpositie in canvas-pixels |
+| `input.mouse_x()` / `input.mouse_y()` | `f32` | Losse X- of Y-coördinaat van de cursor |
+| `input.scroll_delta()` | `(f32, f32)` | Scroll-hoeveelheid `(dx, dy)` in **dit frame** (werkt op muiswiel én macOS trackpad) |
+| `input.scroll_y()` | `f32` | Verticale scroll dit frame (`> 0.0` omhoog, `< 0.0` omlaag) |
+
+*(Verliest het venster focus door bijvoorbeeld `Alt+Tab`, dan laat `Input` automatisch alle ingedrukte toetsen en muisknoppen los zodat je speler nooit "blijft plakken".)*
+
+---
+
+## Voorbeeld: Directe `WASD`, muisklik en hotbar-scroll
+
+```rust
+use veyra::{Canvas, Game, Input, Key, MouseButton};
+
+struct DirectInputVoorbeeld {
+    x: f32,
+    y: f32,
+    hotbar_slot: i32, // 0..9
+    doel_marker: Option<(f32, f32)>,
+}
+
+impl Game for DirectInputVoorbeeld {
+    fn update(&mut self, dt: f32, input: &Input) {
+        // 1. Directe WASD-beweging met diagonale normalisatie
+        let mut dx: f32 = 0.0;
+        let mut dy: f32 = 0.0;
+        if input.is_key_down(Key::A) { dx -= 1.0; }
+        if input.is_key_down(Key::D) { dx += 1.0; }
+        if input.is_key_down(Key::W) { dy -= 1.0; }
+        if input.is_key_down(Key::S) { dy += 1.0; }
+
+        let lengte = (dx * dx + dy * dy).sqrt();
+        if lengte > 0.0 {
+            let snelheid = 220.0;
+            self.x += (dx / lengte) * snelheid * dt;
+            self.y += (dy / lengte) * snelheid * dt;
+        }
+
+        // 2. Hotbar wisselen met het muiswiel
+        if input.scroll_y() > 0.0 {
+            self.hotbar_slot = (self.hotbar_slot - 1).rem_euclid(10);
+        } else if input.scroll_y() < 0.0 {
+            self.hotbar_slot = (self.hotbar_slot + 1).rem_euclid(10);
+        }
+
+        // 3. Klikken plaatst een marker op de muispositie
+        if input.is_mouse_just_pressed(MouseButton::Left) {
+            self.doel_marker = Some(input.mouse_pos());
+        }
+    }
+
+    fn draw(&mut self, canvas: &mut Canvas) {
+        canvas.clear(0x101727);
+        if let Some((mx, my)) = self.doel_marker {
+            canvas.stroke_rect(mx - 8.0, my - 8.0, 16.0, 16.0, 2.0, 0xF4D887);
+        }
+        canvas.fill_rect(self.x - 16.0, self.y - 16.0, 32.0, 32.0, 0x70F4DA);
+    }
+}
+```

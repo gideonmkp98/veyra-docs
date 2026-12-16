@@ -1,0 +1,14 @@
+[book]
+title = "Veyra Engine"
+description = "Documentatie en voorbeelden voor Veyra Engine"
+authors = ["Gideon"]
+language = "nl"
+src = "src"
+
+[build]
+build-dir = "book"
+
+[output.html]
+default-theme = "navy"
+preferred-dark-theme = "navy"
+smart-punctuation = true

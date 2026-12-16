@@ -1,0 +1,56 @@
+# Architectuur & Frame-Loop
+
+Veyra draait bovenop de platform-eventloop van `winit` (zodat zowel **Windows** als **macOS** soepel resizen en slepen zonder dat het OS-venster bevriest) en presenteert pixels via `softbuffer`.
+
+---
+
+## De levenscyclus van één frame
+
+Elk frame doorloopt de engine in `game.rs` exact deze vaste volgorde:
+
+```text
+  [1. OS Events] ──► Input bijwerken (toetsen, muis, scroll, focus)
+         │
+         ▼
+  [2. Frame Pacing] ─► Wacht rustig (0% CPU) tot next_frame tijdstip (bijv. 60 FPS)
+         │
+         ▼
+  [3. Tijd & Grootte] ► Bereken dt (begrensd op max 0.1s) & synchroniseer Canvas-grootte
+         │
+         ▼
+  [4. Game::update] ──► Werk spelwereld bij met (dt, &Input) / InputMap / Commands
+         │
+         ▼
+  [5. Game::draw] ────► Teken huidige wereld op &mut Canvas -> kopieer naar scherm
+         │
+         ▼
+  [6. Input::end_frame] ► Wis tijdelijke vlaggen (just_pressed, just_released, scroll)
+```
+
+---
+
+## Belangrijke ontwerpkeuzes in de loop
+
+### 1. Waarom `update` en `draw` gescheiden zijn
+In de `Game`-trait:
+
+```rust
+pub trait Game {
+    fn update(&mut self, dt: f32, input: &Input);
+    fn draw(&mut self, canvas: &mut Canvas);
+}
+```
+
+- **`update`** krijgt `&Input` en `dt` mee en past alleen je game-state aan (posities, timers, inventaris, collisions). Doordat `update` géén venster nodig heeft, kun je jouw game-logica ook rechtstreeks vanuit `#[test]` unit-tests aanroepen met een losse `Input::new()`!
+- **`draw`** krijgt `&mut Canvas` mee en tekent puur de huidige state naar pixels.
+
+### 2. Delta-time begrenzing (`MAX_DT_SECONDS = 0.1`)
+Als een speler het venster een halve seconde met de muis vasthoudt of het OS even hapert, zou een ongefilterde `dt` van `0.5` of `2.0` seconden ervoor zorgen dat entiteiten dwars door muren teleporteren. Veyra begrenst `dt` daarom automatisch op maximaal **`0.1` seconde** (`100 ms`).
+
+### 3. Energiezuinige FPS-cap zonder *spiral of death*
+In plaats van een drukke `while`-loop of `thread::sleep` gebruikt Veyra `ControlFlow::WaitUntil(next_frame)`:
+- Tussen twee frames slaapt het proces op **0% CPU**.
+- Als een frame ooit langer duurt dan `1 / target_fps`, reset de klok netjes naar `now + interval` in plaats van achterstallige frames in een snelle burst in te halen.
+
+### 4. Timing van `end_frame()`
+Toetsaanslagen en muisklikken komen *tussen* twee frames binnen vanuit het besturingssysteem. Daarom worden `just_pressed`, `just_released` en `scroll_delta` pas **helemaal aan het einde van het frame** (ná `Game::update` en `Game::draw`) gewist, terwijl `is_key_down` en `mouse_pos` gewoon behouden blijven.

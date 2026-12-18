@@ -61,7 +61,22 @@ Overzicht van wat al klaarstaat in `veyra` en welke modules de volgende stappen 
 
 ---
 
-## Fase 4 — GPU-Rendering & Release-integraties (Wanneer nodig)
+## Fase 4 — GPU-Rendering (`wgpu`) & Shaders
 
-- [ ] **GPU-backend (`wgpu`) & Custom Shaders** — Hardware-versnelde sprite- en tilemap-batching achter dezelfde `TextureId`- en `Sprite`-API zodra performance-metingen daarom vragen, inclusief 2D WGSL-shaders en optionele `egui` devtools.
-- [ ] **Optionele Platform-integraties** — Los te koppelen release-uitbreidingen zoals Steam-achievements en Steam Cloud.
+GPU-versnelling via **`wgpu`** (DirectX 12 / Vulkan op Windows, Metal op macOS) is een vast einddoel van Veyra:
+
+- [ ] **`wgpu` Render-backend** — Hardware-versnelde 2D/2.5D pipeline voor sprites, tilemaps, vormen en UI achter dezelfde handle-gebaseerde API (`TextureId`, `Sprite`, `Color`), met behoud van de software-`Canvas` als lichte referentie/fallback.
+- [ ] **Custom 2D Shaders & Post-processing (WGSL)** — Eigen shaders voor belichting, water, wind, bloom, schaduwen en scherm-effecten.
+- [ ] **GPU Devtools (`egui` / `imgui`)** — Volwaardige debug-vensters, scene-inspectors en live materiaal-/shader-tweakers direct op de GPU.
+
+---
+
+## Fase 5 — 3D Rendering & Hybride 2.5D/3D
+
+Bovenop de `wgpu`-backend groeit Veyra door naar 3D-ondersteuning:
+
+- [ ] **3D Wiskunde (`math3d`)** — `Vec3`, `Vec4`, `Mat4`, `Quat` en `Transform3D` (positie, rotatie, schaal).
+- [ ] **`Camera3D` & Depth-buffer** — Perspectief- en orthografische projectie, frustum-instellingen en Z-buffer dieptetests.
+- [ ] **Meshes, Materialen & 3D Belichting** — Vertex-/index-buffers, textured 3D-meshes (bijv. kubussen, vlakken en OBJ/glTF-modellen) en basisbelichting (directional / point lights).
+- [ ] **Hybride 2.5D ("HD-2D") & Volledig 3D** — Mogelijkheid om zowel volledig 3D-scènes te bouwen als 2D pixel-art billboards in een echte belichte 3D-omgeving te plaatsen.
+- [ ] **Optionele Release-integraties** — Los te koppelen platform-modules zoals Steam-achievements en Steam Cloud.

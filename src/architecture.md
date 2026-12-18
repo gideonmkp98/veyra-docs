@@ -38,6 +38,9 @@ In de `Game`-trait:
 pub trait Game {
     fn update(&mut self, dt: f32, input: &Input);
     fn draw(&mut self, canvas: &mut Canvas);
+    fn frame_limit(&self, configured: Option<u32>) -> Option<u32> {
+        configured
+    }
 }
 ```
 
@@ -54,3 +57,37 @@ In plaats van een drukke `while`-loop of `thread::sleep` gebruikt Veyra `Control
 
 ### 4. Timing van `end_frame()`
 Toetsaanslagen en muisklikken komen *tussen* twee frames binnen vanuit het besturingssysteem. Daarom worden `just_pressed`, `just_released` en `scroll_delta` pas **helemaal aan het einde van het frame** (ná `Game::update` en `Game::draw`) gewist, terwijl `is_key_down` en `mouse_pos` gewoon behouden blijven.
+
+### 5. FPS-limiet tijdens het spelen
+
+Veyra vraagt bij het starten en na iedere `update` via `Game::frame_limit` naar de gewenste limiet. De standaardimplementatie gebruikt de oorspronkelijke waarde uit `WindowConfig`. Geef `None` terug om zonder softwarelimiet te draaien. Bij een wijziging berekent Veyra het volgende frametijdstip opnieuw. Het werkelijke aantal beelden per seconde hangt ook af van de computer en de schermweergave.
+
+Druk in dit voorbeeld op F om tussen 60 en 144 FPS te wisselen. De achtergrondkleur geeft aan welke limiet actief is.
+
+```rust
+use veyra::{Canvas, Color, Game, Input, Key, WindowConfig, run_game};
+
+struct Demo { snel: bool }
+
+impl Game for Demo {
+    fn update(&mut self, _dt: f32, input: &Input) {
+        if input.is_key_just_pressed(Key::F) {
+            self.snel = !self.snel;
+        }
+    }
+
+    fn frame_limit(&self, configured: Option<u32>) -> Option<u32> {
+        if self.snel { Some(144) } else { configured }
+    }
+
+    fn draw(&mut self, canvas: &mut Canvas) {
+        canvas.clear(if self.snel { Color::GREEN } else { Color::BLUE });
+    }
+}
+
+fn main() {
+    let config = WindowConfig::new("FPS", 800, 450).with_target_fps(Some(60));
+    run_game(config, Demo { snel: false });
+}
+```
+

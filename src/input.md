@@ -84,3 +84,20 @@ impl Game for DirectInputVoorbeeld {
     }
 }
 ```
+
+## Tekst typen
+
+Gebruik `Input::text()` in `update` voor een naamveld of zoekbalk. De geleende tekst bevat de afdrukbare tekens uit de toetsenbordgebeurtenissen van dit frame, inclusief herhaling. Veyra wist de buffer aan het einde van het frame en bij focusverlies. Bewaar de inhoud van het veld zelf. Verwerk toetsen zoals Backspace en Enter apart. De buffer is geen volledige IME-editor.
+
+```rust
+use veyra::{Input, Key};
+
+fn wijzig_naam(naam: &mut String, input: &Input) {
+    if input.is_key_just_pressed(Key::Backspace) {
+        naam.pop();
+    }
+    naam.push_str(input.text());
+}
+```
+
+In het [voorbeeld met imgui-rs](dev_tools.md) verwerkt Dear ImGui zelf de tekst en de bewerkingstoetsen.

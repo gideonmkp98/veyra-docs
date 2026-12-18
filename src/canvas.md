@@ -41,30 +41,13 @@ fn teken_hud(canvas: &mut Canvas, hp: f32, max_hp: f32) {
 
 ## Patroon voor Pixel-Art Games (Off-screen virtueel canvas)
 
-Voor een `16×16` pixel-art farming game teken je vaak op een vaste lage resolutie (bijv. **`480×270`** = 30×17 tiles) en schaal je dat scherp met *nearest-neighbor* op naar het echte venster (bijv. `1440×810` = exact `3×`), inclusief zwarte randen (*letterboxing*):
+Voor een `16×16` pixel-art farming game teken je op een vast, klein virtueel `Canvas` (bijv. **`480×270`** = 30×17 tiles) en presenteer je dat met de ingebouwde methode **`virtueel.present_to(scherm, rand_kleur)`** naar het venster:
 
 ```rust
 use veyra::{Canvas, Color};
 
-pub fn present_pixel_art(virtueel: &Canvas, scherm: &mut Canvas) {
-    scherm.clear(Color::hex(0x080D17));
-
-    let schaal = (scherm.width / virtueel.width)
-        .min(scherm.height / virtueel.height)
-        .max(1);
-
-    let doel_w = (virtueel.width * schaal).min(scherm.width);
-    let doel_h = (virtueel.height * schaal).min(scherm.height);
-    let left = (scherm.width - doel_w) / 2;
-    let top = (scherm.height - doel_h) / 2;
-
-    for y in 0..doel_h {
-        let bron_rij = (y * virtueel.height / doel_h) * virtueel.width;
-        let doel_rij = (top + y) * scherm.width + left;
-        for x in 0..doel_w {
-            let bron_x = x * virtueel.width / doel_w;
-            scherm.pixels[doel_rij + x] = virtueel.pixels[bron_rij + bron_x];
-        }
-    }
-}
+// In je Game::draw(&mut self, window_canvas: &mut Canvas):
+let viewport = self.virtueel_canvas.present_to(window_canvas, Color::hex(0x080D17));
 ```
+
+`present_to` gebruikt automatisch scherpe gehele schaalfactoren met gecentreerde *letterbox*-randen én geeft een `PixelViewport` terug waarmee je muiscoördinaten terugrekent. Zie **[2.5D Sprites & Pixel-Art Schaling](./sprites.md)** voor een compleet voorbeeld.

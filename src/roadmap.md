@@ -15,14 +15,12 @@ Overzicht van wat al klaarstaat in `veyra` en welke modules de volgende stappen 
 - [x] **`actions.rs`** — `InputMap` (rebindable acties + genormaliseerde `axis_2d` / `axis_vec2`) en `Commands` (Command Pattern voor zowel closures als `Command`-structs).
 - [x] **`color.rs` & `math.rs`** — `Color` (incl. alpha-blending op `Canvas`), `Vec2` (met operatoren), `Rect` (AABB-collision) en `Region`.
 - [x] **`assets.rs`** — Centrale `AssetStore` met PNG-decoding (`png`), automatische pad-/byte-caching achter `TextureId`-handles, `Sprite` (met `Region` & `pivot`) en `Atlas` voor `16×16` spritesheets.
+- [x] **`sprite.rs`** — `Canvas::draw_sprite` (alpha-blending, rand-clipping & `flip_x`), 2.5D Y-sorting (`SpriteDraw` & `draw_sprites_sorted`) en scherpe integer pixel-art schaling + muis-mapping (`present_to` & `PixelViewport`).
 
 ---
 
 ## Fase 1 — Eerstvolgende Kernmodules (Sprites & Wereld)
 
-- [ ] **`sprite.rs` — 2.5D Sprite-rendering & Pixel-Art Schaling**
-  - `Sprite` tekenen op `Canvas` met rand-clipping, horizontale `flip` en snelle alpha-blending.
-  - 2.5D Y-sorting (`draw_sorted`) en scherpe integer pixel-art schaling op `Canvas`.
 - [ ] **`animation.rs` — Sprite-animaties**
   - Framerate-onafhankelijke animatie-clips (`Clip` / `Animator`, zowel looping als one-shot) voor karakters, dieren en tools.
 - [ ] **`camera.rs` — 2D Camera**

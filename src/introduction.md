@@ -2,7 +2,7 @@
 
 **Veyra** (`veyra`) is een lichte, modulaire 2D/2.5D game engine in **Rust**, gebouwd rond een eigen software-pixelbuffer (`Canvas`) met minimale externe dependencies (`winit` en `softbuffer`).
 
-De engine is ontworpen als stevig, overzichtelijk fundament voor 2D en 2.5D grid-based pixel-art games (zoals een top-down farming RPG op Windows en macOS), zonder verborgen magie of over-engineering.
+De engine is ontworpen als een **genre-onafhankelijke gereedschapskist** voor 2D- en 2.5D-games op Windows en macOS (van simulaties en top-down RPG's tot actie-, strategie- en arcadegames), zonder verborgen magie of over-engineering. Spelregels blijven in de game; herbruikbare bouwstenen zitten in `veyra`.
 
 ---
 

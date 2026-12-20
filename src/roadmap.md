@@ -25,13 +25,7 @@ Overzicht van wat al klaarstaat in `veyra` en welke modules de volgende stappen 
 
 ## Aanbevolen volgorde voor spritegames
 
-Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-animaties](./animation.md), [Camera2D](./camera.md), [Grid](./grid.md), [Tilemap](./tilemap.md) en [Botsingen & Interactie](./collision.md) zijn alle kernbouwstenen van Fase 1 aanwezig in Veyra. Voor `sprite_example` is de aanbevolen vervolgstap **eerst de Clippy-opschoning in `collision.rs` afronden → audio → renderer**. De keuze van sprites, bewegingen en geluiden blijft bij de game.
-
-## Fase 1 — Beweging, Wereld & Camera (Afronding)
-
-- [ ] **Clippy-opschoning in `collision.rs` (`0 warnings` vóór merge)**
-  - Verwijder overbodige `mut` bij `|swept, visit|` in `move_and_slide_grid` (`veyra/src/collision.rs`, regel 175).
-  - Laat de expliciete `'a`-lifetime weg bij `overlapping_triggers` via lifetime elision (`veyra/src/collision.rs`, regel 468–471) en verifieer met `cargo clippy --workspace --all-targets`.
+Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-animaties](./animation.md), [Camera2D](./camera.md), [Grid](./grid.md), [Tilemap](./tilemap.md) en [Botsingen & Interactie](./collision.md) is **heel Fase 1 afgerond** in Veyra. Voor `sprite_example` is de aanbevolen vervolgstap **audio → renderer** (en in Fase 2 `text.rs`, `ui.rs`, `scene.rs`, `time.rs` en `save.rs`). De keuze van sprites, bewegingen en geluiden blijft bij de game.
 
 ---
 

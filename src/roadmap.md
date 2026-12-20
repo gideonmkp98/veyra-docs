@@ -16,18 +16,19 @@ Overzicht van wat al klaarstaat in `veyra` en welke modules de volgende stappen 
 - [x] **`sprite.rs`** — `Canvas::draw_sprite` (alpha-blending, rand-clipping & `flip_x`), 2.5D Y-sorting (`SpriteDraw` & `draw_sprites_sorted`) en scherpe integer pixel-art schaling + muis-mapping (`present_to` & `PixelViewport`).
 - [x] **`animation.rs`** — Tijdgebaseerde `Animation`-clips (`PlaybackMode::Loop` & `Once`, `.sample(seconds)`) en lifetime-vrije `Animator` (`Copy`) zodat talloze entiteiten dezelfde clip framerate-onafhankelijk kunnen delen.
 - [x] **`camera.rs`** — `Camera2D` (`Copy`) met framerate-onafhankelijke `follow`, veilige wereldgrenzen (`bounds`, incl. centreren van kleine kamers), `zoom` en `world_to_screen` / `screen_to_world` / `window_to_world`.
+- [x] **`grid.rs`** — Generieke `Grid<T>` (`cols`, `rows`, `tile_size`, `origin`), wereld-naar-cel en cel-naar-wereld omrekening, `fill_region`, `overlapping_region` (voor camera- en hitbox-culling) en borrow-vrije `neighbors_4`.
 - [x] **[Orbit Lab](./dev_tools.md)** — Voorbeeld met `imgui-rs`, objectinspectie en frametijden op `Canvas`.
 
 ---
 
 ## Aanbevolen volgorde voor spritegames
 
-Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-animaties](./animation.md) en [Camera2D](./camera.md) zijn alle vier de visuele kernbouwstenen voor 2D/2.5D spritegames aanwezig in Veyra. Voor `sprite_example` is de aanbevolen vervolgstap **audio → renderer** (en in Fase 1 `grid.rs` / `tilemap.rs` / `collision.rs`). De keuze van sprites, bewegingen en geluiden blijft bij de game.
+Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-animaties](./animation.md), [Camera2D](./camera.md) en [Grid](./grid.md) zijn alle visuele én ruimtelijke kernbouwstenen voor 2D/2.5D spritegames aanwezig in Veyra. Voor `sprite_example` is de aanbevolen vervolgstap **audio → renderer** (en in Fase 1 `tilemap.rs` & `collision.rs`). De keuze van sprites, bewegingen en geluiden blijft bij de game.
 
 ## Fase 1 — Beweging, Wereld & Camera
 
-- [ ] **`grid.rs`, `tilemap.rs` & `collision.rs` — Grids, Tilemaps & Botsingen**
-  - Generieke `Grid<T>` (`cols`, `rows`, `tile_size`, `world_to_cell` / `cell_to_world`) en multi-layer **Tilemaps** met camera-culling en auto-tiling.
+- [ ] **`tilemap.rs` & `collision.rs` — Tilemaps & Botsingen**
+  - Multi-layer **Tilemaps** bovenop `Grid` met camera-culling en 4-richtingen auto-tiling.
   - **Collision & Interactie:** AABB- en tile-collision met soepele *slide*-beweging langs meubels/muren en eenvoudige interactie-/triggerzones (deuren, objecten, NPC's).
 
 ---

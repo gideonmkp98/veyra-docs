@@ -16,6 +16,7 @@
 - [2.5D Sprites & Pixel-Art Schaling](./sprites.md)
 - [Sprite-animaties](./animation.md)
 - [2D Camera](./camera.md)
+- [2D Raster (Grid)](./grid.md)
 - [Input: Basis (Hardware)](./input.md)
 - [Input: Actions & Commands](./actions.md)
 

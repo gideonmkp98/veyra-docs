@@ -18,18 +18,20 @@ Overzicht van wat al klaarstaat in `veyra` en welke modules de volgende stappen 
 - [x] **`camera.rs`** — `Camera2D` (`Copy`) met framerate-onafhankelijke `follow`, veilige wereldgrenzen (`bounds`, incl. centreren van kleine kamers), `zoom` en `world_to_screen` / `screen_to_world` / `window_to_world`.
 - [x] **`grid.rs`** — Generieke `Grid<T>` (`cols`, `rows`, `tile_size`, `origin`), wereld-naar-cel en cel-naar-wereld omrekening, `fill_region`, `overlapping_region` (voor camera- en hitbox-culling) en borrow-vrije `neighbors_4`.
 - [x] **`tilemap.rs`** — Meerlaagse `Tilemap` & `TileLayer` met camera-culling, geanimeerde tegels (`TileAnimId`), `flip_x`/`flip_y`, `parallax`/`offset`, 2.5D Y-sorting (`enqueue_layer_sorted`) en 3 auto-tiling helpers (`autotile_9slice`, `autotile_mask_4`, `autotile_mask_8`).
+- [x] **`collision.rs`** — *Move-and-slide* tegen AABB-obstakels, solide `Grid`-tegels en wereldgrenzen (met anti-tunneling *swept corridor*), `Circle`, `aabb_overlap`, 2D raycasts (`raycast_obstacles`, `segment_hits_any`) en interactie-/triggerzones (`TriggerZone`, `nearest_interactable`).
 - [x] **[Orbit Lab](./dev_tools.md)** — Voorbeeld met `imgui-rs`, objectinspectie en frametijden op `Canvas`.
 
 ---
 
 ## Aanbevolen volgorde voor spritegames
 
-Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-animaties](./animation.md), [Camera2D](./camera.md), [Grid](./grid.md) en [Tilemap](./tilemap.md) zijn alle visuele én wereld-bouwstenen voor 2D/2.5D spritegames aanwezig in Veyra. Voor `sprite_example` is de aanbevolen vervolgstap **audio → renderer** (en `collision.rs` om Fase 1 compleet af te ronden). De keuze van sprites, bewegingen en geluiden blijft bij de game.
+Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-animaties](./animation.md), [Camera2D](./camera.md), [Grid](./grid.md), [Tilemap](./tilemap.md) en [Botsingen & Interactie](./collision.md) zijn alle kernbouwstenen van Fase 1 aanwezig in Veyra. Voor `sprite_example` is de aanbevolen vervolgstap **eerst de Clippy-opschoning in `collision.rs` afronden → audio → renderer**. De keuze van sprites, bewegingen en geluiden blijft bij de game.
 
-## Fase 1 — Beweging, Wereld & Camera
+## Fase 1 — Beweging, Wereld & Camera (Afronding)
 
-- [ ] **`collision.rs` — Botsingen, *Slide*-beweging & Interactiezones**
-  - AABB- en tile-collision met soepele *move-and-slide*-beweging langs meubels/muren en eenvoudige interactie-/triggerzones (deuren, objecten, NPC's).
+- [ ] **Clippy-opschoning in `collision.rs` (`0 warnings` vóór merge)**
+  - Verwijder overbodige `mut` bij `|swept, visit|` in `move_and_slide_grid` (`veyra/src/collision.rs`, regel 175).
+  - Laat de expliciete `'a`-lifetime weg bij `overlapping_triggers` via lifetime elision (`veyra/src/collision.rs`, regel 468–471) en verifieer met `cargo clippy --workspace --all-targets`.
 
 ---
 

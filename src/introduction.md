@@ -30,6 +30,7 @@ Project Veyra/
 │       ├── animation.rs # Tijdgebaseerde Animation-clips (Loop/Once) & Animator
 │       ├── camera.rs    # Camera2D (smooth follow, bounds, zoom & muis-picking)
 │       ├── grid.rs      # Generiek 2D-raster Grid<T> (wereld-omrekening & culling)
+│       ├── tilemap.rs   # Multi-layer Tilemap (culling, animaties, 2.5D & auto-tiling)
 │       ├── canvas.rs    # Software pixelbuffer & 2D-primitieven
 │       ├── window.rs    # WindowConfig, OS-surface & run_window
 │       ├── game.rs      # Game-trait, dt-klok & 60 FPS game-loop

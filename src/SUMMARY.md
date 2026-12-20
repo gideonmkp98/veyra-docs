@@ -14,6 +14,7 @@
 - [Canvas & Tekenen](./canvas.md)
 - [Assets, Textures & Atlas](./assets.md)
 - [2.5D Sprites & Pixel-Art Schaling](./sprites.md)
+- [Sprite-animaties](./animation.md)
 - [Input: Basis (Hardware)](./input.md)
 - [Input: Actions & Commands](./actions.md)
 

@@ -12,18 +12,22 @@ Overzicht van wat al klaarstaat in `veyra` en welke modules de volgende stappen 
 - [x] **`input.rs`** — Tekstinvoer per frame via `Input::text()` en volledige toetsenbord-, muis- en scrollwielstatus met key-repeat- en focus-beveiliging.
 - [x] **`actions.rs`** — `InputMap` (rebindable acties + genormaliseerde `axis_2d` / `axis_vec2`, voorbereid op latere gamepad-bindings) en `Commands` (Command Pattern voor zowel closures als `Command`-structs).
 - [x] **`color.rs` & `math.rs`** — `Color` (incl. alpha-blending op `Canvas`), `Vec2` (met operatoren), `Rect` (AABB-collision) en `Region`.
-- [x] **`assets.rs`** — Centrale `AssetStore` met PNG-decoding (`png`), automatische pad-/byte-caching achter `TextureId`-handles, `Sprite` (met `Region` & `pivot`) en `Atlas` voor spritesheets.
+- [x] **`assets.rs`** — Centrale `AssetStore` met PNG-decoding (`png`), automatische pad-/byte-caching achter `TextureId`-handles, `Sprite` (met `Region` & `pivot`), `Atlas` en `load_atlas` / `load_atlas_bytes` helpers.
 - [x] **`sprite.rs`** — `Canvas::draw_sprite` (alpha-blending, rand-clipping & `flip_x`), 2.5D Y-sorting (`SpriteDraw` & `draw_sprites_sorted`) en scherpe integer pixel-art schaling + muis-mapping (`present_to` & `PixelViewport`).
+- [x] **`animation.rs`** — Tijdgebaseerde `Animation`-clips (`PlaybackMode::Loop` & `Once`, `.sample(seconds)`) en lifetime-vrije `Animator` (`Copy`) zodat talloze entiteiten dezelfde clip framerate-onafhankelijk kunnen delen.
 - [x] **[Orbit Lab](./dev_tools.md)** — Voorbeeld met `imgui-rs`, objectinspectie en frametijden op `Canvas`.
 
 ---
 
+## Aanbevolen volgorde voor spritegames
+
+Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md) en [sprite-animaties](./animation.md) kan een nieuwe game direct sprites laden, animeren, spiegelen en op diepte sorteren. Voor `sprite_example` is de aanbevolen vervolgstap **camera → audio → renderer**. Neem daarbij de herbruikbare delen van de bestaande camera over in Veyra. De keuze van sprites, bewegingen en geluiden blijft bij de game.
+
 ## Fase 1 — Beweging, Wereld & Camera
 
-- [ ] **`animation.rs` — Sprite-animaties**
-  - Framerate-onafhankelijke animatie-clips (`Clip` / `Animator`, zowel *looping* als *one-shot*) voor personages, objecten en effecten.
 - [ ] **`camera.rs` — 2D Camera**
   - `Camera2D` met soepele `follow`, wereldgrenzen (`clamp`), zoom én `world_to_screen` / `screen_to_world` voor directe muisinteractie in de spelwereld.
+  - Combineer de camera met `PixelViewport::window_to_canvas` en controleer of een klik na zoomen of het wijzigen van de venstergrootte nog dezelfde zichtbare tegel selecteert.
 - [ ] **`grid.rs`, `tilemap.rs` & `collision.rs` — Grids, Tilemaps & Botsingen**
   - Generieke `Grid<T>` (`cols`, `rows`, `tile_size`, `world_to_cell` / `cell_to_world`) en multi-layer **Tilemaps** met camera-culling en auto-tiling.
   - **Collision & Interactie:** AABB- en tile-collision met soepele *slide*-beweging langs meubels/muren en eenvoudige interactie-/triggerzones (deuren, objecten, NPC's).
@@ -44,6 +48,7 @@ Overzicht van wat al klaarstaat in `veyra` en welke modules de volgende stappen 
   - Persistente engine-/spelinstellingen (resolutie/fullscreen, FPS-limiet, audiovolumes en aanpasbare keybindings).
 - [ ] **`audio.rs` & Portable Builds — Geluid, Muziek & Distributie**
   - Muziek en geluidseffecten met aparte volumeregeling per kanaal (master / muziek / sfx).
+  - Test in `sprite_example` of achtergrondmuziek blijft doorlopen terwijl korte effecten voor verzamelen, mijnen en vissen elkaar kunnen overlappen.
   - **Portable `.exe`-builds:** Automatische asset-resolutie relatief aan het uitvoerbare bestand (`current_exe`), zodat een gezipte build op elke andere Windows- of macOS-machine direct start zonder ontwikkeltools.
 
 ---
@@ -58,6 +63,21 @@ Overzicht van wat al klaarstaat in `veyra` en welke modules de volgende stappen 
   - Lichtgewicht 2D particle-systeem en sfeer-/lichtwisselingen (dag/avond-tinten, lichtpunten en schaduwen).
 - [ ] **Uitgebreide Invoer & Toegankelijkheid**
   - Gamepad/controller-ondersteuning in `Binding` / `InputMap`, UI-schaling en lokalisatie-helpers.
+
+### Prestaties van de CPU-renderer meten
+
+De overstap naar centrale spriteweergave maakt het mogelijk om alle games tegelijk te optimaliseren. Een snelheidswinst door die overstap is nog niet aangetoond. De engine tekent sprites nog steeds op de CPU.
+
+- [ ] **Nulmeting en vergelijking** — Start vanuit de workspace een releasebuild en kies **Performance** in het hoofdmenu.
+
+  ```powershell
+  cargo run --release -p sprite_example -- --fps unlimited
+  ```
+
+  Meet vóór en na een wijziging met dezelfde hardware, venstergrootte en meetduur. Noteer FPS en gemiddelde frametijd in milliseconden bij 0, 500 en 5.000 sprites. De meting met 0 sprites laat zien hoeveel tijd de achtergrond, interface, schaling en presentatie samen al kosten.
+
+- [ ] **`renderer.rs` — GPU-rendering voorbereiden**  
+  Scheid het verzamelen en sorteren van `SpriteDraw`-opdrachten van het tekenen op `Canvas`. Behoud `TextureId` en `Sprite` als gedeelde invoer voor de CPU-renderer en de toekomstige GPU-backend. Controleer met dezelfde scène of transparantie, spiegeling en dieptevolgorde behouden blijven.
 
 ---
 

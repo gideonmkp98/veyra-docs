@@ -78,17 +78,15 @@ impl BoerderijCatalogus {
     pub fn load() -> Result<Self, String> {
         let mut store = AssetStore::new("sprites");
 
-        // 1. 16x16 vloer-tileset (pivot linksboven op (0, 0))
-        let gras_id = store.load("Tilesets/Grass_free.png")?;
-        let gras_atlas = Atlas::new(&store, gras_id, (16, 16), (0, 0))?;
+        // 1. 16x16 vloer-tileset in één aanroep laden + uitsnijden (pivot linksboven op (0, 0))
+        let gras_atlas = store.load_atlas("Tilesets/Grass_free.png", (16, 16), (0, 0))?;
         let gras_tiles = vec![
             gras_atlas.sprite(&store, 0, 0)?,
             gras_atlas.sprite(&store, 1, 0)?,
         ];
 
         // 2. Horizontale animatie-strip (bijv. 6 frames van 32x32 op rij 0, pivot bij de voeten)
-        let idle_id = store.load("Character/Boy/Idle/idle_down.png")?;
-        let idle_atlas = Atlas::new(&store, idle_id, (32, 32), (16, 28))?;
+        let idle_atlas = store.load_atlas("Character/Boy/Idle/idle_down.png", (32, 32), (16, 28))?;
         let speler_idle_omlaag = idle_atlas.row(&store, 0, 6)?;
 
         // 3. Los groot gebouw uit een sheet via een exacte pixel-Region
@@ -114,9 +112,12 @@ impl BoerderijCatalogus {
 | `AssetStore::new(root)` | Maakt een asset-opslag met basispad `root` (`AssetStore::default()` gebruikt `"."`). |
 | `store.load(relatief_pad)` | Decodeert en cachet een PNG vanaf schijf en geeft `Result<TextureId, String>`. |
 | `store.load_png_bytes(key, bytes)` | Decodeert en cachet een PNG vanuit een `&[u8]` byte-slice. |
+| `store.load_atlas(pad, (cel_w, cel_h), pivot)` | Laadt een PNG en bouwt direct een gecontroleerde `Atlas` in één aanroep. |
+| `store.load_atlas_bytes(key, bytes, cel, pivot)` | Zelfde als `load_atlas`, maar vanuit een `&[u8]` byte-slice. |
 | `store.texture(id)` | Geeft `Option<&Texture>` terug (`width`, `height`, `pixels` in `0xAARRGGBB`). |
 | `store.sprite(id, region, pivot)` | Valideert dat `region` binnen de texture past en maakt een `Sprite`. |
 | `store.full_sprite(id, pivot)` | Maakt een `Sprite` die de hele texture beslaat. |
-| `Atlas::new(&store, id, (cel_w, cel_h), pivot)` | Legt een gecontroleerd cel-raster over een texture. |
+| `Atlas::new(&store, id, (cel_w, cel_h), pivot)` | Legt een gecontroleerd cel-raster over een al geladen `TextureId`. |
+| `atlas.texture_id()` | Geeft het onderliggende `TextureId` van de atlas terug. |
 | `atlas.sprite(&store, col, row)` | Haalt de `Sprite` op cel `(col, row)` op. |
 | `atlas.row(&store, row, aantal)` | Haalt `aantal` opeenvolgende `Sprite`s uit één horizontale rij op. |

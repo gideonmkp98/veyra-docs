@@ -28,6 +28,7 @@ Project Veyra/
 │       ├── assets.rs    # AssetStore, PNG-decoding, TextureId, Sprite & Atlas
 │       ├── sprite.rs    # Sprite-blitter, 2.5D Y-sorting & PixelViewport schaling
 │       ├── animation.rs # Tijdgebaseerde Animation-clips (Loop/Once) & Animator
+│       ├── camera.rs    # Camera2D (smooth follow, bounds, zoom & muis-picking)
 │       ├── canvas.rs    # Software pixelbuffer & 2D-primitieven
 │       ├── window.rs    # WindowConfig, OS-surface & run_window
 │       ├── game.rs      # Game-trait, dt-klok & 60 FPS game-loop

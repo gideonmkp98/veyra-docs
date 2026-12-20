@@ -15,6 +15,7 @@
 - [Assets, Textures & Atlas](./assets.md)
 - [2.5D Sprites & Pixel-Art Schaling](./sprites.md)
 - [Sprite-animaties](./animation.md)
+- [2D Camera](./camera.md)
 - [Input: Basis (Hardware)](./input.md)
 - [Input: Actions & Commands](./actions.md)
 

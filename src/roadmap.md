@@ -15,19 +15,17 @@ Overzicht van wat al klaarstaat in `veyra` en welke modules de volgende stappen 
 - [x] **`assets.rs`** — Centrale `AssetStore` met PNG-decoding (`png`), automatische pad-/byte-caching achter `TextureId`-handles, `Sprite` (met `Region` & `pivot`), `Atlas` en `load_atlas` / `load_atlas_bytes` helpers.
 - [x] **`sprite.rs`** — `Canvas::draw_sprite` (alpha-blending, rand-clipping & `flip_x`), 2.5D Y-sorting (`SpriteDraw` & `draw_sprites_sorted`) en scherpe integer pixel-art schaling + muis-mapping (`present_to` & `PixelViewport`).
 - [x] **`animation.rs`** — Tijdgebaseerde `Animation`-clips (`PlaybackMode::Loop` & `Once`, `.sample(seconds)`) en lifetime-vrije `Animator` (`Copy`) zodat talloze entiteiten dezelfde clip framerate-onafhankelijk kunnen delen.
+- [x] **`camera.rs`** — `Camera2D` (`Copy`) met framerate-onafhankelijke `follow`, veilige wereldgrenzen (`bounds`, incl. centreren van kleine kamers), `zoom` en `world_to_screen` / `screen_to_world` / `window_to_world`.
 - [x] **[Orbit Lab](./dev_tools.md)** — Voorbeeld met `imgui-rs`, objectinspectie en frametijden op `Canvas`.
 
 ---
 
 ## Aanbevolen volgorde voor spritegames
 
-Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md) en [sprite-animaties](./animation.md) kan een nieuwe game direct sprites laden, animeren, spiegelen en op diepte sorteren. Voor `sprite_example` is de aanbevolen vervolgstap **camera → audio → renderer**. Neem daarbij de herbruikbare delen van de bestaande camera over in Veyra. De keuze van sprites, bewegingen en geluiden blijft bij de game.
+Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-animaties](./animation.md) en [Camera2D](./camera.md) zijn alle vier de visuele kernbouwstenen voor 2D/2.5D spritegames aanwezig in Veyra. Voor `sprite_example` is de aanbevolen vervolgstap **audio → renderer** (en in Fase 1 `grid.rs` / `tilemap.rs` / `collision.rs`). De keuze van sprites, bewegingen en geluiden blijft bij de game.
 
 ## Fase 1 — Beweging, Wereld & Camera
 
-- [ ] **`camera.rs` — 2D Camera**
-  - `Camera2D` met soepele `follow`, wereldgrenzen (`clamp`), zoom én `world_to_screen` / `screen_to_world` voor directe muisinteractie in de spelwereld.
-  - Combineer de camera met `PixelViewport::window_to_canvas` en controleer of een klik na zoomen of het wijzigen van de venstergrootte nog dezelfde zichtbare tegel selecteert.
 - [ ] **`grid.rs`, `tilemap.rs` & `collision.rs` — Grids, Tilemaps & Botsingen**
   - Generieke `Grid<T>` (`cols`, `rows`, `tile_size`, `world_to_cell` / `cell_to_world`) en multi-layer **Tilemaps** met camera-culling en auto-tiling.
   - **Collision & Interactie:** AABB- en tile-collision met soepele *slide*-beweging langs meubels/muren en eenvoudige interactie-/triggerzones (deuren, objecten, NPC's).

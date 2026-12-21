@@ -4,6 +4,10 @@ De module `veyra::text` verzorgt haarscherpe 2D-tekstweergave op [`Canvas`](./ca
 
 ---
 
+Voor vaste labels en dialogen kun je de [lay-out bewaren en opnieuw tekenen](./text_layout.md). Voor een bewerkbare naam of zoekbalk gebruik je [TextEdit](./text_edit.md).
+
+Bestaande aanroepen met `TextStyle::new` en de builders blijven werken. Gebruik bij een eigen structliteral `..TextStyle::default()` om de extra stijlvelden in te vullen.
+
 ## Wat zit er in `text.rs`?
 
 - **3 direct ingebouwde fonts (`FontId`, zonder bestanden):**

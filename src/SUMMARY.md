@@ -20,6 +20,8 @@
 - [Tilemaps & Auto-tiling](./tilemap.md)
 - [Botsingen & Interactie](./collision.md)
 - [Tekst & Fonts](./text.md)
+  - [Lay-out, opmaak en effecten](./text_layout.md)
+  - [Tekstvelden](./text_edit.md)
 - [Input: Basis (Hardware)](./input.md)
 - [Input: Actions & Commands](./actions.md)
 

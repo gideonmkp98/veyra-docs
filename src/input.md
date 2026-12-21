@@ -8,7 +8,7 @@ De module `veyra::input` levert elk frame een `&Input` aan `Game::update(dt, inp
 
 ## Beschikbare types
 
-- **`Key`**: Eigen toetsenbord-enum (`Key::A` t/m `Key::Z`, `Digit0`..`Digit9`, `Up`/`Down`/`Left`/`Right`, `Space`, `Enter`, `Escape`, `Tab`, `Backspace`, `Delete`, `Minus`, `Equal`, `ShiftLeft`/`Right`, `ControlLeft`/`Right`, `AltLeft`/`Right`, `F1`..`F12`).
+- **`Key`**: Eigen toetsenbord-enum (`Key::A` t/m `Key::Z`, `Digit0`..`Digit9`, `Up`/`Down`/`Left`/`Right`, `Space`, `Enter`, `Escape`, `Tab`, `Backspace`, `Delete`, `Home`, `End`, `SuperLeft`, `SuperRight`, `Minus`, `Equal`, `ShiftLeft`/`Right`, `ControlLeft`/`Right`, `AltLeft`/`Right`, `F1`..`F12`).
 - **`MouseButton`**: `Left`, `Right`, `Middle`, `Back`, `Forward`.
 - **`Input`**: Houdt de actuele én per-frame status bij.
 
@@ -101,3 +101,5 @@ fn wijzig_naam(naam: &mut String, input: &Input) {
 ```
 
 In het [voorbeeld met imgui-rs](dev_tools.md) verwerkt Dear ImGui zelf de tekst en de bewerkingstoetsen.
+
+Zie [Tekstvelden](./text_edit.md) voor een bewerkbare regel met selectie en klembord.

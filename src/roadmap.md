@@ -20,6 +20,9 @@ Overzicht van wat al klaarstaat in `veyra` en welke modules de volgende stappen 
 - [x] **`tilemap.rs`** — Meerlaagse `Tilemap` & `TileLayer` met camera-culling, geanimeerde tegels (`TileAnimId`), `flip_x`/`flip_y`, `parallax`/`offset`, 2.5D Y-sorting (`enqueue_layer_sorted`) en 3 auto-tiling helpers (`autotile_9slice`, `autotile_mask_4`, `autotile_mask_8`).
 - [x] **`collision.rs`** — *Move-and-slide* tegen AABB-obstakels, solide `Grid`-tegels en wereldgrenzen (met anti-tunneling *swept corridor*), `Circle`, `aabb_overlap`, 2D raycasts (`raycast_obstacles`, `segment_hits_any`) en interactie-/triggerzones (`TriggerZone`, `nearest_interactable`).
 - [x] **`text.rs`** — `FontStore` & `FontId` met 3 ingebouwde fonts (`DEFAULT`, `MONO`, `COMPACT`), `.ttf`/`.otf`-ondersteuning (`fontdue` met glyph-cache, `Smooth` & `Pixel`), PNG sprite-fonts, `TextStyle` (bold, shadow, outline, `Left/Center/Right`, `Top/Middle/Bottom`), meerkleurige `TextSpan`s, *word-wrap*, paneel-clipping en typewriter-modus.
+- [x] [Tekstlay-out](./text_layout.md) met herbruikbare posities, kerning, reservefont, cachelimiet, afbreken, inkorten en verkleinen.
+- [x] Opmaak met geneste tags, inline sprites, kleurverloop, randbreedte, golf- en trileffecten.
+- [x] [TextEdit](./text_edit.md) met toetsenbordselectie, grafeemlimiet, horizontaal scrollen en optioneel systeemklembord.
 - [x] **[Orbit Lab](./dev_tools.md)** — Voorbeeld met `imgui-rs`, objectinspectie en frametijden op `Canvas`.
 
 ---
@@ -33,7 +36,7 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
 ## Fase 2 — UI, Scènes, Tijd, Opslag & Audio (Speelbare Vertical Slice)
 
 - [ ] **`ui.rs` — Herbruikbare 2D Interface**
-  - Herbruikbare UI-bouwstenen bovenop `text.rs` met **focus en lagen**: vensters/panelen, knoppen, lijsten, scrollgebieden, dialoogvensters en tekstinvoervelden (gekoppeld aan `Input::text()`, `scroll_y()` en `PixelViewport`).
+  - Herbruikbare UI-bouwstenen bovenop `text.rs` met **focus en lagen**: vensters/panelen, knoppen, lijsten, scrollgebieden, dialoogvensters en focusbeheer voor `TextEdit` (gekoppeld aan `Input::text()`, `scroll_y()` en `PixelViewport`).
 - [ ] **`scene.rs` — Scènes & Overgangen**
   - Nette scene-structuur / scene-stack om tussen kamers, gebieden en menu's te wisselen met behoud van wereld- en spelstatus en ondersteuning voor in-/uitgangen (spawnpoints).
 - [ ] **`time.rs` — Simulatietijd (`SimClock`)**
@@ -80,6 +83,7 @@ De overstap naar centrale spriteweergave maakt het mogelijk om alle games tegeli
 
 GPU-versnelling via **`wgpu`** (DirectX 12 / Vulkan op Windows, Metal op macOS) is een vast einddoel van Veyra:
 
+- [ ] GPU-atlas voor letters op basis van `TextLayout` en `FontId` zodra de GPU-backend beschikbaar is.
 - [ ] **`wgpu` Render-backend** — Hardware-versnelde 2D/2.5D pipeline voor sprites, tilemaps, vormen en UI achter dezelfde handle-gebaseerde API (`TextureId`, `Sprite`, `Color`), met behoud van de software-`Canvas` als lichte referentie/fallback.
 - [ ] **Custom 2D Shaders & Post-processing (WGSL)** — Eigen shaders voor belichting, water, wind, bloom, schaduwen en scherm-effecten.
 - [ ] **GPU Devtools (`egui` / `imgui`)** — Volwaardige debug-vensters, scene-inspectors en live materiaal-/shader-tweakers direct op de GPU.

@@ -32,6 +32,7 @@ Project Veyra/
 │       ├── grid.rs      # Generiek 2D-raster Grid<T> (wereld-omrekening & culling)
 │       ├── tilemap.rs   # Multi-layer Tilemap (culling, animaties, 2.5D & auto-tiling)
 │       ├── collision.rs # Move-and-slide collision, raycasts & TriggerZones
+│       ├── text.rs      # FontStore (3 builtin fonts, TTF/OTF & sprite-fonts) + word-wrap
 │       ├── canvas.rs    # Software pixelbuffer & 2D-primitieven
 │       ├── window.rs    # WindowConfig, OS-surface & run_window
 │       ├── game.rs      # Game-trait, dt-klok & 60 FPS game-loop

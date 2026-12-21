@@ -19,21 +19,21 @@ Overzicht van wat al klaarstaat in `veyra` en welke modules de volgende stappen 
 - [x] **`grid.rs`** — Generieke `Grid<T>` (`cols`, `rows`, `tile_size`, `origin`), wereld-naar-cel en cel-naar-wereld omrekening, `fill_region`, `overlapping_region` (voor camera- en hitbox-culling) en borrow-vrije `neighbors_4`.
 - [x] **`tilemap.rs`** — Meerlaagse `Tilemap` & `TileLayer` met camera-culling, geanimeerde tegels (`TileAnimId`), `flip_x`/`flip_y`, `parallax`/`offset`, 2.5D Y-sorting (`enqueue_layer_sorted`) en 3 auto-tiling helpers (`autotile_9slice`, `autotile_mask_4`, `autotile_mask_8`).
 - [x] **`collision.rs`** — *Move-and-slide* tegen AABB-obstakels, solide `Grid`-tegels en wereldgrenzen (met anti-tunneling *swept corridor*), `Circle`, `aabb_overlap`, 2D raycasts (`raycast_obstacles`, `segment_hits_any`) en interactie-/triggerzones (`TriggerZone`, `nearest_interactable`).
+- [x] **`text.rs`** — `FontStore` & `FontId` met 3 ingebouwde fonts (`DEFAULT`, `MONO`, `COMPACT`), `.ttf`/`.otf`-ondersteuning (`fontdue` met glyph-cache, `Smooth` & `Pixel`), PNG sprite-fonts, `TextStyle` (bold, shadow, outline, `Left/Center/Right`, `Top/Middle/Bottom`), meerkleurige `TextSpan`s, *word-wrap*, paneel-clipping en typewriter-modus.
 - [x] **[Orbit Lab](./dev_tools.md)** — Voorbeeld met `imgui-rs`, objectinspectie en frametijden op `Canvas`.
 
 ---
 
 ## Aanbevolen volgorde voor spritegames
 
-Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-animaties](./animation.md), [Camera2D](./camera.md), [Grid](./grid.md), [Tilemap](./tilemap.md) en [Botsingen & Interactie](./collision.md) is **heel Fase 1 afgerond** in Veyra. Voor `sprite_example` is de aanbevolen vervolgstap **audio → renderer** (en in Fase 2 `text.rs`, `ui.rs`, `scene.rs`, `time.rs` en `save.rs`). De keuze van sprites, bewegingen en geluiden blijft bij de game.
+Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-animaties](./animation.md), [Camera2D](./camera.md), [Grid](./grid.md), [Tilemap](./tilemap.md), [Botsingen & Interactie](./collision.md) en [Tekst & Fonts](./text.md) is Fase 1 afgerond en de tekstlaag van Fase 2 klaar. Voor `sprite_example` is de aanbevolen vervolgstap **audio → renderer** (en in Fase 2 `ui.rs`, `scene.rs`, `time.rs` en `save.rs`). De keuze van sprites, bewegingen en geluiden blijft bij de game.
 
 ---
 
 ## Fase 2 — UI, Scènes, Tijd, Opslag & Audio (Speelbare Vertical Slice)
 
-- [ ] **`text.rs` & `ui.rs` — Tekst & Herbruikbare 2D Interface**
-  - Ingebouwde tekstweergave op `Canvas` zodat games geen eigen font-renderer hoeven mee te nemen.
-  - Herbruikbare UI-bouwstenen met **focus en lagen**: vensters/panelen, knoppen, lijsten, scrollgebieden, dialoogvensters en tekstinvoervelden (gekoppeld aan `Input::text()`, `scroll_y()` en `PixelViewport`).
+- [ ] **`ui.rs` — Herbruikbare 2D Interface**
+  - Herbruikbare UI-bouwstenen bovenop `text.rs` met **focus en lagen**: vensters/panelen, knoppen, lijsten, scrollgebieden, dialoogvensters en tekstinvoervelden (gekoppeld aan `Input::text()`, `scroll_y()` en `PixelViewport`).
 - [ ] **`scene.rs` — Scènes & Overgangen**
   - Nette scene-structuur / scene-stack om tussen kamers, gebieden en menu's te wisselen met behoud van wereld- en spelstatus en ondersteuning voor in-/uitgangen (spawnpoints).
 - [ ] **`time.rs` — Simulatietijd (`SimClock`)**

@@ -19,6 +19,7 @@
 - [2D Raster (Grid)](./grid.md)
 - [Tilemaps & Auto-tiling](./tilemap.md)
 - [Botsingen & Interactie](./collision.md)
+- [Tekst & Fonts](./text.md)
 - [Input: Basis (Hardware)](./input.md)
 - [Input: Actions & Commands](./actions.md)
 

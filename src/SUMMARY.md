@@ -21,6 +21,7 @@
 - [Sprite-animaties](./animation.md)
 - [2D Camera](./camera.md)
 - [2D Raster (Grid)](./grid.md)
+- [Navigatie met A* en BFS](./navigation.md)
 - [Tilemaps & Auto-tiling](./tilemap.md)
 - [Botsingen & Interactie](./collision.md)
 - [Tekst & Fonts](./text.md)
@@ -36,6 +37,7 @@
 
 # Ontwikkeltools
 
+- [Debugweergave en profiler](./debug.md)
 - [Veyra Tools installeren](./tools.md)
 - [Repositorystructuur en workspace](./workspace.md)
 - [Portable builds](./portable.md)

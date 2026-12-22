@@ -72,10 +72,14 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
 
 ## Fase 3 — AI/Navigatie, Devtools & Visuele Afwerking
 
-- [ ] **`navigation.rs` — Pathfinding (`BFS` & `A*`)**
-  - Gebouwd bovenop `Grid`: `find_path` (`A*` met loopkosten voor NPC's/personeel/vijanden) en `find_nearest` (`BFS` voor dichtstbijzijnde doelen of controle of looproutes vrij blijven bij het plaatsen van objecten).
-- [ ] **`debug.rs` & `profiler.rs` — Assetviewer, Debug-overlay & Profiler**
-  - Togglebare debug-overlay en viewer om spritesheets, animaties, `pivot`-punten, collision-vlakken, tekenvolgorde, actieve scène en frametijden (`update` / `draw` / `present`) live te inspecteren.
+- [x] **[Navigatie met A* en BFS](./navigation.md)** in `navigation.rs`
+  - `find_path` zoekt de goedkoopste route op een `Grid` en `find_nearest` het dichtstbijzijnde bereikbare doel. Het Q-spoor in Clover Crossing gebruikt `find_nearest_from` met meerdere startpunten.
+- [x] **[Debugweergave en profiler](./debug.md)** in `debug.rs` en `profiler.rs`
+  - Clover Crossing toont met F6 de actieve scène, frametijden, botsingsvlakken, tekenvolgorde, spritesheets, pivots en animatieframes.
+- [ ] **Dear ImGui als optionele ontwikkeltool**
+  - Maak de invoer en weergave uit [Orbit Lab](./dev_tools.md) herbruikbaar in Veyra via de Cargo-feature `imgui`. Houd deze standaard uit, zodat games zonder ImGui en de bijbehorende C++-afhankelijkheid kunnen bouwen. De spelinterface blijft in `ui.rs`.
+  - Voeg interactieve panelen toe voor scène-inspectie, het bekijken van assets en de [profiler](./debug.md). Laat games zelf bepalen welke eigenschappen je tijdens het spelen kunt aanpassen.
+  - Scheid de panelen van de renderer. Begin met `Canvas` en controleer builds met en zonder de feature op Windows en macOS.
 - [ ] **`particles.rs` & `lighting.rs` — Particles & 2D Lichtwisselingen**
   - Lichtgewicht 2D particle-systeem en sfeer-/lichtwisselingen (dag/avond-tinten, lichtpunten en schaduwen).
 - [ ] **Uitgebreide Invoer & Toegankelijkheid**
@@ -105,7 +109,7 @@ GPU-versnelling via **`wgpu`** (DirectX 12 / Vulkan op Windows, Metal op macOS) 
 - [ ] GPU-atlas voor letters op basis van `TextLayout` en `FontId` zodra de GPU-backend beschikbaar is.
 - [ ] **`wgpu` Render-backend** — Hardware-versnelde 2D/2.5D pipeline voor sprites, tilemaps, vormen en UI achter dezelfde handle-gebaseerde API (`TextureId`, `Sprite`, `Color`), met behoud van de software-`Canvas` als lichte referentie/fallback.
 - [ ] **Custom 2D Shaders & Post-processing (WGSL)** — Eigen shaders voor belichting, water, wind, bloom, schaduwen en scherm-effecten.
-- [ ] **GPU Devtools (`egui` / `imgui`)** — Volwaardige debug-vensters, scene-inspectors en live materiaal-/shader-tweakers direct op de GPU.
+- [ ] **ImGui op de GPU** — Laat de ontwikkelpanelen uit fase 3 via `wgpu` tekenen en voeg live bewerking van materialen en shaders toe.
 
 ---
 

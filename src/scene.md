@@ -134,3 +134,7 @@ Bij een overgang met een uitgaand beeld roept de stapel vóór de wissel nog een
 De actieve scène kan `frame_limit` en `take_window_requests` gebruiken zoals bij [Game](window.md). `window_changed` bereikt ook gepauzeerde scènes, zodat een achtergrond bij een resize blijft passen. Bij het openen van een scène geeft de stapel de laatst bekende vensterinformatie na `on_enter` door.
 
 De demo gebruikt een virtueel canvas van 384 × 216. De buitenste `Game` geeft die afmetingen aan de stapel door en bewaart de fysieke [PixelViewport](sprites.md) in de gedeelde status. Het menu gebruikt `Ui::update_with_viewport`. Bij deze opzet moet de buitenste game zelf ook `exit_requested` van de stapel doorgeven.
+
+## Actieve scène inspecteren
+
+Met `stack.active_name()` lees je de naam van de bovenste scène of `None` bij een lege stack. Standaard gebruikt Veyra de Rust-typenaam. Geef met `Scene::debug_name` een herkenbare naam aan schermen die hetzelfde type delen. Zie de [debugweergave](./debug.md).

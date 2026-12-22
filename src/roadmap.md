@@ -83,8 +83,8 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
   - [ ] Controleer op macOS beide builds, de Command-toets, scrollen, tekstinvoer en weergave op Retina.
 - [x] **[2D-particles](./particles.md)** in `particles.rs`
   - Begrensde emitters voor uitbarstingen en doorlopende effecten met versnelling, kleurverloop en cameraschaling.
-- [ ] **`lighting.rs` — 2D-lichtwisselingen**
-  - Dag- en avondtinten, lichtpunten en schaduwen.
+- [x] **[2D-belichting en schaduwen](./lighting.md)** in `lighting.rs`
+  - Dag- en avondtinten, gekleurde puntlichten en harde schaduwen van rechthoekige obstakels.
 - [ ] **Uitgebreide Invoer & Toegankelijkheid**
   - Gamepad/controller-ondersteuning in `Binding` / `InputMap`, UI-schaling en lokalisatie-helpers.
 

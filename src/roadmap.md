@@ -95,7 +95,9 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
 
 De overstap naar centrale spriteweergave maakt het mogelijk om alle games tegelijk te optimaliseren. Een snelheidswinst door die overstap is nog niet aangetoond. De engine tekent sprites nog steeds op de CPU.
 
-- [ ] **Nulmeting en vergelijking** — Start vanuit de workspace een releasebuild en kies **Performance** in het hoofdmenu.
+- [x] **[CPU-nulmeting](./render-benchmarks.md)** — Meet tekenen en schalen bij 0, 500 en 5.000 sprites met `cargo bench -p veyra --bench render`.
+
+- [ ] **Vergelijking in de game** — Start vanuit de workspace een releasebuild en kies **Performance** in het hoofdmenu.
 
   ```powershell
   cargo run --release -p sprite_example -- --fps unlimited

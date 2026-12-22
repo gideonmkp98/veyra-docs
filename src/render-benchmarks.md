@@ -1,0 +1,56 @@
+# CPU-rendering meten
+
+Voer vanuit de workspace deze benchmark uit op een verder rustige machine.
+
+```powershell
+cargo bench -p veyra --bench render
+```
+
+Cargo bouwt geoptimaliseerd. Per aantal sprites warmt de benchmark één seconde op en meet daarna minstens vijf seconden. De uitvoer is CSV. Bewaar een meting vóór en na een wijziging met dezelfde Rust-versie, hardware en energie-instellingen.
+
+```powershell
+cargo bench -p veyra --bench render > voor.csv
+# Voer na de wijziging dezelfde meting uit.
+cargo bench -p veyra --bench render > na.csv
+```
+
+## Wat telt mee?
+
+De benchmark gebruikt een vaste scène met sprites van 16 × 16 pixels. De texture bevat doorzichtige, halfdoorzichtige en dekkende pixels. De helft van de sprites is horizontaal gespiegeld. De posities liggen vooraf vast en de buffers worden hergebruikt.
+
+- **draw_ms** omvat het wissen van het canvas, het kopiëren van de opdrachten, sorteren op diepte en tekenen. De kopie herstelt de oorspronkelijke volgorde, omdat de sorteermethode de wachtrij zelf wijzigt.
+- **scale_ms** meet de schaling met `Canvas::present_to` van 480 × 320 naar 1440 × 960 pixels in geheugen.
+- **total_ms** is de verstreken meettijd gedeeld door het aantal voltooide frames. **cpu_fps** is het aantal frames per seconde binnen deze meetlus.
+
+Deze functie laat zien hoe je dezelfde tekenroute met je eigen opdrachten gebruikt. Geef een werkbuffer mee die even lang is als de invoer.
+
+```rust,no_run
+use veyra::{AssetStore, Canvas, Color, SpriteDraw, Vec2};
+
+fn teken_frame(
+    assets: &AssetStore,
+    opdrachten: &[SpriteDraw],
+    wachtrij: &mut [SpriteDraw],
+    canvas: &mut Canvas,
+    doel: &mut Canvas,
+) {
+    canvas.clear(Color::rgb(20, 30, 40));
+    wachtrij.copy_from_slice(opdrachten);
+    canvas.draw_sprites_sorted(assets, wachtrij, Vec2::ZERO);
+    canvas.present_to(doel, Color::BLACK);
+}
+```
+
+## Nulmeting op Windows
+
+Veyra `148d6db` met de benchmark van `feat/render-benchmarks`, AMD Ryzen 7 7800X3D, rustc 1.100.1. De tijden zijn gemiddelden in milliseconden per frame uit één meetronde.
+
+| Sprites | Frames | Tekenen | Schalen | Totaal | CPU-FPS |
+| ------: | -----: | ------: | ------: | -----: | ------: |
+| 0 | 15.947 | 0,0138 | 0,2997 | 0,3136 | 3.189,3 |
+| 500 | 6.822 | 0,4329 | 0,3001 | 0,7330 | 1.364,2 |
+| 5.000 | 1.058 | 4,3282 | 0,4000 | 4,7282 | 211,5 |
+
+Bij 0 sprites zie je de vaste kosten van wissen en schalen. Bij 5.000 sprites kost het tekenen inclusief sorteren ongeveer 92% van de totale tijd. Herhaal de meting enkele keren om te bepalen of een verschil groter is dan de normale spreiding.
+
+De meetlus slaat spelcode, interface en presentatie naar het venster over. Gebruik voor de volledige frametijd ook [Performance in sprite_example](./roadmap.md#prestaties-van-de-cpu-renderer-meten).

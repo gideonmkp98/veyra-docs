@@ -53,4 +53,16 @@ Veyra `148d6db` met de benchmark van `feat/render-benchmarks`, AMD Ryzen 7 7800X
 
 Bij 0 sprites zie je de vaste kosten van wissen en schalen. Bij 5.000 sprites kost het tekenen inclusief sorteren ongeveer 92% van de totale tijd. Herhaal de meting enkele keren om te bepalen of een verschil groter is dan de normale spreiding.
 
+## Vergelijking met de renderwachtrij
+
+De benchmark gebruikt nu [RenderQueue en Renderer](./renderer.md). Voor de vergelijking is de oude code van `402ceee` opnieuw gemeten op dezelfde Windows-machine. De tabel toont per versie de mediaan van drie gemiddelde frametijden in milliseconden. De laatste kolom geeft het bereik van de drie nieuwe metingen.
+
+| Sprites | Voor | Met RenderQueue | Bereik met RenderQueue |
+| ------: | ----: | --------------: | --------------------: |
+| 0 | 0,3094 | 0,3757 | 0,3319–0,4223 |
+| 500 | 0,7354 | 0,7390 | 0,7252–0,7956 |
+| 5.000 | 4,7030 | 4,4904 | 4,1604–4,9966 |
+
+Bij 0 sprites liep vooral de tijd voor schalen op. De mediaan van die stap steeg van 0,2950 naar 0,3608 ms. De schaalcode bleef gelijk. Bij 5.000 sprites varieerde de oude versie tussen 4,5486 en 5,7159 ms. De spreiding maakt een algemene conclusie over snelheidswinst voorbarig.
+
 De meetlus slaat spelcode, interface en presentatie naar het venster over. Gebruik voor de volledige frametijd ook [Performance in sprite_example](./roadmap.md#prestaties-van-de-cpu-renderer-meten).

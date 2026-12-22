@@ -51,7 +51,7 @@ Overzicht van wat al klaarstaat in `veyra` en welke modules de volgende stappen 
 
 ## Aanbevolen volgorde voor spritegames
 
-Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-animaties](./animation.md), [Camera2D](./camera.md), [Grid](./grid.md), [Tilemap](./tilemap.md), [Botsingen & Interactie](./collision.md) en [Tekst & Fonts](./text.md) is Fase 1 afgerond en de modules voor tekst, UI, scènes, tijd, opslag en audio van Fase 2 klaar. Voor `sprite_example` is de aanbevolen vervolgstap **renderer**. De keuze van sprites, bewegingen en geluiden blijft bij de game.
+Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-animaties](./animation.md), [Camera2D](./camera.md), [Grid](./grid.md), [Tilemap](./tilemap.md), [Botsingen & Interactie](./collision.md) en [Tekst & Fonts](./text.md) is Fase 1 afgerond en de modules voor tekst, UI, scènes, tijd, opslag en audio van Fase 2 klaar. `sprite_example` gebruikt de [renderer](./renderer.md) voor de spelwereld en de Performance-test. De keuze van sprites, bewegingen en geluiden blijft bij de game.
 
 ---
 
@@ -105,8 +105,8 @@ De overstap naar centrale spriteweergave maakt het mogelijk om alle games tegeli
 
   Meet vóór en na een wijziging met dezelfde hardware, venstergrootte en meetduur. Noteer FPS en gemiddelde frametijd in milliseconden bij 0, 500 en 5.000 sprites. De meting met 0 sprites laat zien hoeveel tijd de achtergrond, interface, schaling en presentatie samen al kosten.
 
-- [ ] **`renderer.rs` — GPU-rendering voorbereiden**  
-  Scheid het verzamelen en sorteren van `SpriteDraw`-opdrachten van het tekenen op `Canvas`. Behoud `TextureId` en `Sprite` als gedeelde invoer voor de CPU-renderer en de toekomstige GPU-backend. Controleer met dezelfde scène of transparantie, spiegeling en dieptevolgorde behouden blijven.
+- [x] **[Renderer en tekenwachtrij](./renderer.md)** in `renderer.rs`
+  - `RenderQueue` verzamelt en sorteert `SpriteDraw`-opdrachten. `Canvas` implementeert de trait `Renderer`. Tests controleren transparantie, spiegeling, camerazoom en dieptevolgorde. De GPU-backend volgt in fase 4.
 
 ---
 

@@ -18,6 +18,7 @@
 - [Canvas & Tekenen](./canvas.md)
 - [Assets, Textures & Atlas](./assets.md)
 - [2.5D Sprites & Pixel-Art Schaling](./sprites.md)
+- [Sprites verzamelen en tekenen](./renderer.md)
 - [CPU-rendering meten](./render-benchmarks.md)
 - [Sprite-animaties](./animation.md)
 - [2D-particles](./particles.md)

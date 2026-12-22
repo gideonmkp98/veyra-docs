@@ -76,10 +76,11 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
   - `find_path` zoekt de goedkoopste route op een `Grid` en `find_nearest` het dichtstbijzijnde bereikbare doel. Het Q-spoor in Clover Crossing gebruikt `find_nearest_from` met meerdere startpunten.
 - [x] **[Debugweergave en profiler](./debug.md)** in `debug.rs` en `profiler.rs`
   - Clover Crossing toont met F6 de actieve scène, frametijden, botsingsvlakken, tekenvolgorde, spritesheets, pivots en animatieframes.
-- [ ] **Dear ImGui als optionele ontwikkeltool**
-  - Maak de invoer en weergave uit [Orbit Lab](./dev_tools.md) herbruikbaar in Veyra via de Cargo-feature `imgui`. Houd deze standaard uit, zodat games zonder ImGui en de bijbehorende C++-afhankelijkheid kunnen bouwen. De spelinterface blijft in `ui.rs`.
-  - Voeg interactieve panelen toe voor scène-inspectie, het bekijken van assets en de [profiler](./debug.md). Laat games zelf bepalen welke eigenschappen je tijdens het spelen kunt aanpassen.
-  - Scheid de panelen van de renderer. Begin met `Canvas` en controleer builds met en zonder de feature op Windows en macOS.
+- [x] **[Dear ImGui als optionele ontwikkeltool](./imgui.md)**
+  - De Cargo-feature `imgui` staat standaard uit. [Orbit Lab](./dev_tools.md) en Clover Crossing delen invoer en CPU-rendering. De spelinterface blijft in `ui.rs`.
+  - F10 opent in Clover Crossing met `--features imgui` de scène- en objectinspectie, assetbrowser, animatieviewer, camera, profiler en console. De game bepaalt welke eigenschappen bewerkbaar zijn.
+  - [x] Windows-build met en zonder de feature.
+  - [ ] Controleer op macOS beide builds, de Command-toets, scrollen, tekstinvoer en weergave op Retina.
 - [ ] **`particles.rs` & `lighting.rs` — Particles & 2D Lichtwisselingen**
   - Lichtgewicht 2D particle-systeem en sfeer-/lichtwisselingen (dag/avond-tinten, lichtpunten en schaduwen).
 - [ ] **Uitgebreide Invoer & Toegankelijkheid**

@@ -1,6 +1,6 @@
 # Development tools met imgui-rs
 
-Orbit Lab is een los voorbeeld in `examples/dev_tools`. Het gebruikt de crate `imgui` 0.12 voor Dear ImGui en Veyra voor het venster, de invoer en de pixelbuffer. Alleen het voorbeeld heeft de ImGui-afhankelijkheid. Bouw vanuit de workspace met Cargo en een C++-compiler, bijvoorbeeld MSVC op Windows of de Xcode Command Line Tools op macOS.
+Orbit Lab is een los voorbeeld in `examples/dev_tools`. Het activeert de [optionele ImGui-integratie](./imgui.md) van Veyra en gebruikt een eigen thema en simulatiepanelen. Bouw vanuit de workspace met Cargo en een C++-compiler, bijvoorbeeld MSVC op Windows of de Xcode Command Line Tools op macOS.
 
 ```sh
 cargo run --release -p dev_tools
@@ -26,7 +26,10 @@ cargo run --release -p dev_tools
 
 Bij een immediate-mode interface beschrijft de code elk frame welke widgets zichtbaar zijn. De game bewaart de zoomwaarde. De regelaar krijgt via `&mut` tijdelijk toegang om die waarde te wijzigen. Beide vensters kunnen zo dezelfde variabele bewerken.
 
-```rust,ignore
+```rust
+# #[cfg(feature = "imgui")]
+# use veyra::imgui;
+# #[cfg(feature = "imgui")]
 fn zoompanelen(ui: &imgui::Ui, zoom: &mut f32) {
     for titel in ["Simulatie", "Voorbeeld"] {
         ui.window(titel).build(|| {
@@ -40,7 +43,7 @@ fn zoompanelen(ui: &imgui::Ui, zoom: &mut f32) {
 
 In `src/main.rs` geeft `Game::update` de invoer door aan ImGui. Tekst komt uit `Input::text()`. In `Game::draw` opent `Context::frame()` een nieuw UI-frame. De panelen in `src/panels.rs` wijzigen de scène uit `src/scene.rs`. Als ImGui de muis gebruikt, reageert de scène niet op die klik of scrollbeweging.
 
-Na het tekenen van de scène levert `Context::render()` driehoeken aan `src/renderer.rs`. De CPU tekent die binnen de opgegeven cliprechthoeken op het Canvas. Dit voorbeeld ondersteunt de lettertypeatlas en de ingebouwde vormen van ImGui. Externe texturen, eigen rendercallbacks en meerdere native vensters vallen buiten dit voorbeeld. Wijzigingen gelden voor de huidige sessie.
+Na het tekenen van de scène levert `Context::render()` driehoeken aan `veyra::devtools::CanvasRenderer`. De CPU tekent die binnen de opgegeven cliprechthoeken op het Canvas. Orbit Lab gebruikt de lettertypeatlas en ingebouwde vormen. De [assetbrowser](./imgui.md) in Clover Crossing geeft ook een `AssetStore` mee voor sprites.
 
 ## Profiler lezen
 

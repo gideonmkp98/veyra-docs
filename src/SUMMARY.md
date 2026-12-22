@@ -38,6 +38,7 @@
 # Ontwikkeltools
 
 - [Debugweergave en profiler](./debug.md)
+- [Dear ImGui in Veyra](./imgui.md)
 - [Veyra Tools installeren](./tools.md)
 - [Repositorystructuur en workspace](./workspace.md)
 - [Portable builds](./portable.md)

@@ -85,8 +85,10 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
   - Begrensde emitters voor uitbarstingen en doorlopende effecten met versnelling, kleurverloop en cameraschaling.
 - [x] **[2D-belichting en schaduwen](./lighting.md)** in `lighting.rs`
   - Dag- en avondtinten, gekleurde puntlichten en harde schaduwen van rechthoekige obstakels.
-- [ ] **Uitgebreide Invoer & Toegankelijkheid**
-  - Gamepad/controller-ondersteuning in `Binding` / `InputMap`, UI-schaling en lokalisatie-helpers.
+- [x] **[Gamepads](./gamepad.md)** met optionele Cargo-feature `gamepad`
+  - Knoppen in `Binding`, `InputMap` en `Settings`, analoge sticks en triggers.
+  - [ ] Test met fysieke controllers op Windows en macOS, inclusief loskoppelen en opnieuw verbinden.
+- [ ] **Toegankelijkheid** met UI-schaling en lokalisatie-helpers.
 
 ### Prestaties van de CPU-renderer meten
 

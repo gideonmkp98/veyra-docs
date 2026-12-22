@@ -35,6 +35,7 @@
 - [Savegames en instellingen](./save.md)
 - [Muziek en geluidseffecten](./audio.md)
 - [Input: Basis (Hardware)](./input.md)
+- [Input: Gamepads](./gamepad.md)
 - [Input: Actions & Commands](./actions.md)
 
 # Ontwikkeltools

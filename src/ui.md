@@ -59,6 +59,49 @@ fn main() {
 
 Met `UiLayout::horizontal` bepaalt `next_rect` de breedte. Bij `vertical` bepaalt de methode de hoogte. `space` reserveert extra ruimte. `remaining` geeft de resterende maat terug. Een layout snijdt niets af. Gebruik daarvoor [Canvas::with_clip](canvas.md) of een scrollgebied.
 
+## De interface schalen
+
+Stel de schaal in vóór `Ui::update` en houd hem gelijk tot het tekenen klaar is. Bij `1.5` wordt een knop van 100 bij 24 logische eenheden 150 bij 36 canvaspixels. De spelwereld behoudt haar eigen schaal. De standaard is `1.0`. Positieve waarden worden begrensd tussen `0.5` en `4.0`. Ongeldige waarden herstellen de standaard. Een nieuw thema of `reset()` behoudt de schaal.
+
+```rust
+use veyra::{Canvas, Input, Rect, Ui, UiControl};
+
+let mut canvas = Canvas::new(960, 540);
+let mut ui = Ui::new();
+ui.set_scale(1.5);
+let formaat = ui.logical_size(&canvas);
+let knop = UiControl::new(1, Rect::new(formaat.x - 116., 16., 100., 24.));
+assert_eq!(ui.canvas_rect(knop.bounds), Rect::new(786., 24., 150., 36.));
+
+// Gebruik in Game::update de ontvangen invoer.
+ui.update(&Input::new(), &[knop]);
+ui.button(&mut canvas, knop, "Menu");
+```
+
+Laat de maten in `UiLayout` en `UiControl` logisch. Gebruik `logical_size` om elementen na een schaal- of vensterwijziging opnieuw uit te lijnen. Een vaste lay-out kan bij vergroting buiten het scherm vallen. Voor eigen tekenopdrachten leveren `ui.canvas_rect(rect)` en `ui.text_style()` de geschaalde maten. De ingebouwde bitmapletters ronden af op hele pixelstappen. Houd bij tussenliggende schalen extra ruimte vrij voor labels.
+
+Bij `update_with_viewport` zet Veyra eerst vensterposities om naar canvaspixels en daarna naar logische eenheden. `ui.mouse_position()` geeft die logische positie terug. De zwarte balken buiten het canvas blijven buiten de interface.
+
+Gebruik voor geschaalde lijsten `draw_scaled` en `scrollbar_scaled`. De uitsnede en schuifbalk schalen mee. De callback krijgt de inhoud nog steeds in logische eenheden. De bestaande `draw` en `scrollbar` werken in canvaspixels.
+
+```rust
+use veyra::{Canvas, Rect, ScrollState, Ui};
+
+let mut ui = Ui::new();
+ui.set_scale(2.);
+let mut canvas = Canvas::new(640, 360);
+let mut lijst = ScrollState::new();
+let vak = Rect::new(10., 10., 200., 100.);
+lijst.update(&ui, vak, 240., 24.);
+lijst.draw_scaled(&ui, &mut canvas, vak, 240., |c, inhoud| {
+    for i in 0..10 {
+        let rij = Rect::new(inhoud.x, inhoud.y + i as f32 * 24., 190., 24.);
+        ui.label(c, rij, &format!("Regel {}", i + 1));
+    }
+});
+lijst.scrollbar_scaled(&ui, &mut canvas, vak, 240.);
+```
+
 ## Focus en lagen
 
 - Tab gaat naar het volgende beschikbare element. Shift+Tab gaat terug. Enter en spatie activeren een knop. Links en rechts wijzigen een schuifregelaar in stappen van één procent.

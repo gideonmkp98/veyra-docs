@@ -81,16 +81,23 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
   - F10 opent in Clover Crossing met `--features imgui` de scène- en objectinspectie, assetbrowser, animatieviewer, camera, profiler en console. De game bepaalt welke eigenschappen bewerkbaar zijn.
   - [x] Windows-build met en zonder de feature.
   - [ ] Controleer op macOS beide builds, de Command-toets, scrollen, tekstinvoer en weergave op Retina.
-- [ ] **`particles.rs` & `lighting.rs` — Particles & 2D Lichtwisselingen**
-  - Lichtgewicht 2D particle-systeem en sfeer-/lichtwisselingen (dag/avond-tinten, lichtpunten en schaduwen).
-- [ ] **Uitgebreide Invoer & Toegankelijkheid**
-  - Gamepad/controller-ondersteuning in `Binding` / `InputMap`, UI-schaling en lokalisatie-helpers.
+- [x] **[2D-particles](./particles.md)** in `particles.rs`
+  - Begrensde emitters voor uitbarstingen en doorlopende effecten met versnelling, kleurverloop en cameraschaling.
+- [x] **[2D-belichting en schaduwen](./lighting.md)** in `lighting.rs`
+  - Dag- en avondtinten, gekleurde puntlichten en harde schaduwen van rechthoekige obstakels.
+- [x] **[Gamepads](./gamepad.md)** met optionele Cargo-feature `gamepad`
+  - Knoppen in `Binding`, `InputMap` en `Settings`, analoge sticks en triggers.
+  - [ ] Test met fysieke controllers op Windows en macOS, inclusief loskoppelen en opnieuw verbinden.
+- [x] **[UI-schaling](./ui.md#de-interface-schalen)** voor widgets, tekstvelden, muisinvoer en scrollgebieden.
+- [x] **[Lokalisatie](./localization.md)** met JSON-taalbestanden, taalkeuze, terugval per tekst en benoemde parameters.
 
 ### Prestaties van de CPU-renderer meten
 
 De overstap naar centrale spriteweergave maakt het mogelijk om alle games tegelijk te optimaliseren. Een snelheidswinst door die overstap is nog niet aangetoond. De engine tekent sprites nog steeds op de CPU.
 
-- [ ] **Nulmeting en vergelijking** — Start vanuit de workspace een releasebuild en kies **Performance** in het hoofdmenu.
+- [x] **[CPU-nulmeting](./render-benchmarks.md)** — Meet tekenen en schalen bij 0, 500 en 5.000 sprites met `cargo bench -p veyra --bench render`.
+
+- [ ] **Vergelijking in de game** — Start vanuit de workspace een releasebuild en kies **Performance** in het hoofdmenu.
 
   ```powershell
   cargo run --release -p sprite_example -- --fps unlimited

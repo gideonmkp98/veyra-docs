@@ -10,6 +10,7 @@ De module `veyra::input` levert elk frame een `&Input` aan `Game::update(dt, inp
 
 - **`Key`**: Eigen toetsenbord-enum (`Key::A` t/m `Key::Z`, `Digit0`..`Digit9`, `Up`/`Down`/`Left`/`Right`, `Space`, `Enter`, `Escape`, `Tab`, `Backspace`, `Delete`, `Home`, `End`, `SuperLeft`, `SuperRight`, `Minus`, `Equal`, `ShiftLeft`/`Right`, `ControlLeft`/`Right`, `AltLeft`/`Right`, `F1`..`F12`).
 - **`MouseButton`**: `Left`, `Right`, `Middle`, `Back`, `Forward`.
+- **[`GamepadState`](./gamepad.md)** geeft via `input.gamepad()` toegang tot knoppen, sticks en triggers.
 - **`Input`**: Houdt de actuele én per-frame status bij.
 
 ---

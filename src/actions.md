@@ -15,7 +15,7 @@ Naast directe hardware-checks op [`Input`](./input.md) biedt `veyra::actions` tw
 
 Je kunt een eigen `enum` gebruiken als actie-type (aanrader: type-veilig, de compiler vangt elke typfout af), óf simpelweg `&str` strings zoals `"move_up"`.
 
-Dankzij `Binding` kun je **`Key` en `MouseButton` door elkaar** aan dezelfde actie koppelen:
+Dankzij `Binding` kun je `Key`, `MouseButton` en [`GamepadButton`](./gamepad.md) aan dezelfde actie koppelen.
 
 ```rust,no_run
 use veyra::{Canvas, Color, Game, Input, InputMap, Key, MouseButton, Rect, Vec2};

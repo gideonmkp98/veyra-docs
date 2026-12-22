@@ -81,8 +81,10 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
   - F10 opent in Clover Crossing met `--features imgui` de scène- en objectinspectie, assetbrowser, animatieviewer, camera, profiler en console. De game bepaalt welke eigenschappen bewerkbaar zijn.
   - [x] Windows-build met en zonder de feature.
   - [ ] Controleer op macOS beide builds, de Command-toets, scrollen, tekstinvoer en weergave op Retina.
-- [ ] **`particles.rs` & `lighting.rs` — Particles & 2D Lichtwisselingen**
-  - Lichtgewicht 2D particle-systeem en sfeer-/lichtwisselingen (dag/avond-tinten, lichtpunten en schaduwen).
+- [x] **[2D-particles](./particles.md)** in `particles.rs`
+  - Begrensde emitters voor uitbarstingen en doorlopende effecten met versnelling, kleurverloop en cameraschaling.
+- [ ] **`lighting.rs` — 2D-lichtwisselingen**
+  - Dag- en avondtinten, lichtpunten en schaduwen.
 - [ ] **Uitgebreide Invoer & Toegankelijkheid**
   - Gamepad/controller-ondersteuning in `Binding` / `InputMap`, UI-schaling en lokalisatie-helpers.
 

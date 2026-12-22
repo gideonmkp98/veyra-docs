@@ -19,6 +19,7 @@
 - [Assets, Textures & Atlas](./assets.md)
 - [2.5D Sprites & Pixel-Art Schaling](./sprites.md)
 - [Sprite-animaties](./animation.md)
+- [2D-particles](./particles.md)
 - [2D Camera](./camera.md)
 - [2D Raster (Grid)](./grid.md)
 - [Navigatie met A* en BFS](./navigation.md)

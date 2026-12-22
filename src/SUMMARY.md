@@ -30,6 +30,7 @@
   - [Lay-out, opmaak en effecten](./text_layout.md)
   - [Tekstvelden](./text_edit.md)
 - [Interface, focus en scrollen](./ui.md)
+- [Lokalisatie en taalkeuze](./localization.md)
 - [Scènes en overgangen](./scene.md)
 - [Simulatietijd en timers](./time.md)
 - [Savegames en instellingen](./save.md)

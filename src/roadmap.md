@@ -89,7 +89,7 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
   - Knoppen in `Binding`, `InputMap` en `Settings`, analoge sticks en triggers.
   - [ ] Test met fysieke controllers op Windows en macOS, inclusief loskoppelen en opnieuw verbinden.
 - [x] **[UI-schaling](./ui.md#de-interface-schalen)** voor widgets, tekstvelden, muisinvoer en scrollgebieden.
-- [ ] **Lokalisatie** met helpers voor meertalige interfaces.
+- [x] **[Lokalisatie](./localization.md)** met JSON-taalbestanden, taalkeuze, terugval per tekst en benoemde parameters.
 
 ### Prestaties van de CPU-renderer meten
 

@@ -16,7 +16,7 @@ In plaats van zware pixel-arrays (`Vec<u32>`) door je hele game heen te kopiëre
 
 Je kunt PNG-afbeeldingen zowel vanaf een map op schijf laden als rechtstreeks uit het geheugen (bijvoorbeeld meeverpakt in één losse `.exe` met `include_bytes!`):
 
-```rust
+```rust,no_run
 use veyra::AssetStore;
 
 // 1. Vanaf een sprites-map op schijf
@@ -40,7 +40,7 @@ assert_eq!(gras_tex, assets.load("Tilesets/Grass_free.png")?);
 
 Een `Sprite` verwijst naar een `TextureId`, een pixel-uitsnede (`Region`) en een `pivot: (i32, i32)`:
 
-```rust
+```rust,no_run
 use veyra::{AssetStore, Region};
 
 let mut assets = AssetStore::new("sprites");
@@ -64,7 +64,7 @@ let losse_boom = assets
 
 Voor tilesets en animatie-strips op een vast raster gebruik je `Atlas`. Coördinaten in een `Atlas` zijn **(kolom, rij)** in vakjes in plaats van losse pixels:
 
-```rust
+```rust,no_run
 use veyra::{AssetStore, Atlas, Sprite};
 
 struct BoerderijCatalogus {
@@ -121,3 +121,41 @@ impl BoerderijCatalogus {
 | `atlas.texture_id()` | Geeft het onderliggende `TextureId` van de atlas terug. |
 | `atlas.sprite(&store, col, row)` | Haalt de `Sprite` op cel `(col, row)` op. |
 | `atlas.row(&store, row, aantal)` | Haalt `aantal` opeenvolgende `Sprite`s uit één horizontale rij op. |
+
+## Zelf een texture invoegen
+
+Een handle hoort bij de store die hem heeft uitgegeven. Gebruik `try_insert_texture` voor buffers die je zelf opbouwt. De store weigert lege buffers, een afwijkend aantal pixels en afmetingen waarvan het product niet in een `usize` past.
+
+```rust,no_run
+use veyra::{AssetStore, Sprite, Texture};
+
+fn rode_pixel(store: &mut AssetStore) -> Result<Sprite, String> {
+    let id = store.try_insert_texture(Texture {
+        width: 1,
+        height: 1,
+        pixels: vec![0xffff0000],
+    })?;
+    store.full_sprite(id, (0, 0))
+}
+```
+
+De bestaande methode `insert_texture` meldt een fout op stderr en geeft bij een ongeldige buffer een onbruikbare handle terug. De tekenfuncties controleren ook later gewijzigde regio’s en slaan ongeldige sprites met een foutmelding over.
+
+## Fouten onderscheiden en opnieuw laden
+
+`try_load` en `try_load_png_bytes` bewaren het pad of de sleutel in `AssetError`. `File` bevat de bestandsfout en `Decode` bewaart de decoderfout. Beide zijn via `std::error::Error::source` bereikbaar. Gebruik `try_sprite` voor `Region` en `try_atlas` voor `Atlas`. De bestaande methoden die een `String` teruggeven blijven werken.
+
+`reload` leest een bestand opnieuw onder dezelfde `TextureId`. Bij een ander formaat, een onbekende handle of een texture uit bytes kan de vervanging niet doorgaan. De oude pixels blijven ook bij lees- en decodeerfouten beschikbaar.
+
+```rust,no_run
+use veyra::{AssetError, AssetStore, Region};
+
+fn ververs(store: &mut AssetStore) -> Result<(), AssetError> {
+    let id = store.try_load("tegels.png")?;
+    let atlas = store.try_atlas(id, (16, 16), (0, 0))?;
+    let sprite = store.try_sprite(id, Region::new(0, 0, 16, 16), (0, 0))?;
+    store.reload(id)?;
+    assert_eq!(atlas.texture_id(), sprite.texture);
+    Ok(())
+}
+```

@@ -17,9 +17,12 @@ De engine is ontworpen als een **genre-onafhankelijke gereedschapskist** voor ga
 
 ## Workspace-structuur
 
+De engine, voorbeelden, tools en documentatie hebben elk een eigen Git-repository. Volg de [installatie van Veyra Tools](./tools.md) voor een bestaande workspace of [stel een nieuwe workspace samen](./workspace.md).
+
 ```text
 Project Veyra/
 ├── Cargo.toml           # Cargo workspace root
+├── Cargo.lock           # Vastgelegde dependencyversies
 ├── veyra/               # De Veyra Engine library-crate
 │   └── src/
 │       ├── lib.rs       # Publieke API re-exports
@@ -39,5 +42,6 @@ Project Veyra/
 │       ├── input.rs     # Hardware-status (toetsenbord, muis, scrollwiel)
 │       └── actions.rs   # InputMap (2D-assen) & Commands (Command Pattern)
 ├── examples/            # Losse voorbeeld- en testgames op Veyra
+├── tools/               # Python-scripts voor distributie en tests
 └── docs/                # Deze mdBook documentatie-site
 ```

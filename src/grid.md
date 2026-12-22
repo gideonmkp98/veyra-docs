@@ -17,7 +17,7 @@ Bovendien ondersteunt `Grid<T>` een optionele **`origin: Vec2`** (standaard `(0.
 
 ## 1. Een wereld- of kamer-grid opbouwen
 
-```rust
+```rust,no_run
 use veyra::{Camera2D, Grid, Vec2};
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -44,7 +44,7 @@ let camera = Camera2D::from_size(480, 320).with_bounds(wereld.world_bounds());
 
 ## 2. Wereldposities, muis-kliks en buren
 
-```rust
+```rust,no_run
 use veyra::{Grid, Vec2};
 
 let mut akker = Grid::new(8, 5, 16.0, false).with_origin(Vec2::new(256.0, 192.0));
@@ -68,7 +68,7 @@ if let Some((col, row)) = akker.world_to_cell(klik_wereld) {
 
 Voor grote kaarten wil je alleen de tegels verwerken die de camera of een hitbox daadwerkelijk raken. `overlapping_region(rect)` geeft een geclampte `Region { x, y, width, height }` in cel-coördinaten terug (of `None` als de rechthoek buiten het grid valt):
 
-```rust
+```rust,no_run
 use veyra::{Camera2D, Canvas, Color, Grid};
 
 fn teken_zichtbare_cellen(grid: &Grid<bool>, cam: &Camera2D, canvas: &mut Canvas) {
@@ -107,3 +107,28 @@ fn teken_zichtbare_cellen(grid: &Grid<bool>, cam: &Camera2D, canvas: &mut Canvas
 | `grid.world_to_cell(pos)` / `get_at_world(pos)` | Vertaalt een wereldpositie naar `Option<(usize, usize)>` of `Option<&T>`. |
 | `grid.overlapping_region(rect)` | Geeft het vakjesbereik (`Option<Region>`) dat overlapt met `rect`. |
 | `grid.neighbors_4(col, row)` | Geeft de geldige directe buren (Noord, Oost, Zuid, West) terug zonder borrow op `&self`. |
+
+Ook bij extreme coördinaten controleren de toegangsmethoden eerst de grenzen.
+
+```rust,no_run
+let mut grid = veyra::Grid::new(2, 2, 16.0, 0);
+assert_eq!(grid.get(0, usize::MAX), None);
+assert!(!grid.set(usize::MAX, 0, 1));
+```
+
+## Cellen doorzoeken
+
+`iter_region` begrenst de regio tot het raster. `iter_cells_mut` geeft iedere cel precies één keer mutabel door. `find_cell` zoekt rij voor rij. `neighbors_8` levert de aangrenzende cellen inclusief diagonalen. `cells_in_radius` gebruikt de afstand tot het celmidden in wereldcoördinaten, ook bij een verschoven oorsprong.
+
+```rust,no_run
+use veyra::{Grid, Region, Vec2};
+
+let mut grid = Grid::new(4, 4, 8., false).with_origin(Vec2::new(-8., -8.));
+for (x, y, cel) in grid.iter_cells_mut() {
+    *cel = x == y;
+}
+assert_eq!(grid.find_cell(|cel| *cel), Some((0, 0)));
+assert_eq!(grid.neighbors_8(0, 0).count(), 3);
+assert_eq!(grid.iter_region(Region::new(3, 3, 2, 2)).count(), 1);
+assert_eq!(grid.cells_in_radius(Vec2::new(-4., -4.), 0.).count(), 1);
+```

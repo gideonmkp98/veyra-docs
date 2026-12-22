@@ -18,9 +18,9 @@ Omdat de camera rond `center` draait, blijft je speler of focuspunt bij in-/uitz
 
 ## 1. Speler volgen en wereld tekenen
 
-Gebruik een apart virtueel `world_canvas` (bijv. `480 × 320`) voor scherpe pixel-art, laat de camera de speler volgen in `update`, en geef `camera.pixel_offset()` mee aan `draw_sprites_sorted`:
+Gebruik een apart virtueel `world_canvas` (bijv. `480 × 320`) voor scherpe pixel-art, laat de camera de speler volgen in `update`, en geef dezelfde camera mee aan `draw_sprites_sorted_with_camera`. Zo schalen de getekende wereld en de muisselectie samen. De oudere route met `pixel_offset()` is bedoeld voor zoom 1.
 
-```rust
+```rust,no_run
 use veyra::{
     AssetStore, Camera2D, Canvas, Color, Game, Input, Key, MouseButton,
     PixelViewport, Rect, Sprite, SpriteDraw, Vec2,
@@ -56,13 +56,17 @@ impl WereldDemo {
 }
 
 impl Game for WereldDemo {
+    fn window_changed(&mut self, w: u32, h: u32, _: bool) {
+        self.last_viewport = PixelViewport::new(480, 320, w as usize, h as usize);
+    }
+
     fn update(&mut self, dt: f32, input: &Input) {
         // 1. Speler bewegen
         let mut dir = Vec2::ZERO;
-        if input.is_down(Key::A) { dir.x -= 1.0; }
-        if input.is_down(Key::D) { dir.x += 1.0; }
-        if input.is_down(Key::W) { dir.y -= 1.0; }
-        if input.is_down(Key::S) { dir.y += 1.0; }
+        if input.is_key_down(Key::A) { dir.x -= 1.0; }
+        if input.is_key_down(Key::D) { dir.x += 1.0; }
+        if input.is_key_down(Key::W) { dir.y -= 1.0; }
+        if input.is_key_down(Key::S) { dir.y += 1.0; }
         self.speler_pos += dir.normalized() * 120.0 * dt;
 
         // 2. Zoomen met het muiswiel (bijv. tussen 0.5x en 3.0x)
@@ -75,7 +79,7 @@ impl Game for WereldDemo {
         self.camera.follow(self.speler_pos, 10.0, dt);
 
         // 4. Klikken op een 16x16 tegel in de wereld (werkt ook na resize, balken & zoom!)
-        if input.just_pressed(MouseButton::Left) {
+        if input.is_mouse_just_pressed(MouseButton::Left) {
             if let Some(world_pos) = self.camera.window_to_world(self.last_viewport, input.mouse_vec()) {
                 let tx = (world_pos.x / 16.0).floor() as i32;
                 let ty = (world_pos.y / 16.0).floor() as i32;
@@ -87,10 +91,10 @@ impl Game for WereldDemo {
     fn draw(&mut self, window_canvas: &mut Canvas) {
         self.world_canvas.clear(Color::rgb(34, 52, 40));
 
-        // Teken 2.5D sprites met de afgeronde pixel-offset van de camera
+        // Teken 2.5D sprites met dezelfde zoom als de muisselectie
         let mut queue = [SpriteDraw::new(self.speler_sprite, self.speler_pos)];
         self.world_canvas
-            .draw_sprites_sorted(&self.store, &mut queue, self.camera.pixel_offset());
+            .draw_sprites_sorted_with_camera(&self.store, &mut queue, &self.camera);
 
         // Teken een selectiekader rond de aangeklikte 16x16 wereldtegel
         if let Some((tx, ty)) = self.geselecteerde_tegel {
@@ -111,7 +115,7 @@ impl Game for WereldDemo {
 
 Bij grote kaarten wil je geen duizenden tegels of objecten buiten beeld verwerken. Met `camera.visible_rect()` vraag je in één keer de zichtbare rechthoek in wereldcoördinaten op:
 
-```rust
+```rust,no_run
 use veyra::{Camera2D, Rect};
 
 let cam = Camera2D::from_size(480, 320);
@@ -142,3 +146,20 @@ if zichtbaar.intersects(boom_bounds) {
 | `cam.world_to_screen(pos)` / `world_rect_to_screen(rect)` | Rekent een wereldpositie of `Rect` om naar canvas-/schermcoördinaten. |
 | `cam.screen_to_world(screen_pos)` | Rekent een positie op het canvas terug naar wereldcoördinaten. |
 | `cam.window_to_world(pixel_viewport, window_pos)` | Combineert `PixelViewport::window_to_canvas` en `screen_to_world` (`None` in zwarte randen). |
+
+## Zoomen rond de muis en volgen met een vrije zone
+
+Zet de vensterpositie eerst met `window_to_canvas` om naar canvaspixels. `zoom_at` houdt het wereldpunt onder die pixel vast zolang de wereldgrenzen dat toelaten. `pan_pixels` verplaatst de camera in schermpixels. `follow_zone` verplaatst de camera alleen als het doel buiten de opgegeven rechthoek op het canvas komt.
+
+```rust,no_run
+use veyra::{Camera2D, Grid, Rect, Vec2};
+
+let mut camera = Camera2D::from_size(320, 180);
+camera.zoom_at(Vec2::new(80., 45.), 2.);
+camera.pan_pixels(Vec2::new(8., 0.));
+camera.follow_zone(Vec2::new(150., 80.), Rect::new(100., 60., 120., 60.));
+let grid = Grid::new(40, 30, 16., false);
+if camera.is_visible(grid.world_bounds()) {
+    assert!(camera.visible_cells(&grid).is_some());
+}
+```

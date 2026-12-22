@@ -20,7 +20,7 @@ Alle tekenfuncties (behalve `clear`) ondersteunen automatisch **transparantie (a
 
 ### Voorbeeld: Half-transparant HUD-paneel & gezondheidsbalk
 
-```rust
+```rust,no_run
 use veyra::{Canvas, Color, Rect};
 
 fn teken_hud(canvas: &mut Canvas, hp: f32, max_hp: f32) {
@@ -43,11 +43,29 @@ fn teken_hud(canvas: &mut Canvas, hp: f32, max_hp: f32) {
 
 Voor een `16×16` pixel-art farming game teken je op een vast, klein virtueel `Canvas` (bijv. **`480×270`** = 30×17 tiles) en presenteer je dat met de ingebouwde methode **`virtueel.present_to(scherm, rand_kleur)`** naar het venster:
 
-```rust
+```rust,no_run
 use veyra::{Canvas, Color};
 
-// In je Game::draw(&mut self, window_canvas: &mut Canvas):
-let viewport = self.virtueel_canvas.present_to(window_canvas, Color::hex(0x080D17));
+let wereld = Canvas::new(480, 270);
+let mut venster = Canvas::new(960, 540);
+let viewport = wereld.present_to(&mut venster, Color::hex(0x080D17));
 ```
 
 `present_to` gebruikt automatisch scherpe gehele schaalfactoren met gecentreerde *letterbox*-randen én geeft een `PixelViewport` terug waarmee je muiscoördinaten terugrekent. Zie **[2.5D Sprites & Pixel-Art Schaling](./sprites.md)** voor een compleet voorbeeld.
+
+## Een tijdelijk tekengebied
+
+`with_clip` snijdt het opgegeven gebied af op de huidige grenzen. Bij geneste aanroepen geldt de doorsnede. Na de closure geldt het vorige gebied weer. Ook `clear`, tekst, sprites, tegels en het presenteren naar dit canvas volgen de uitsnede. Rechtstreeks schrijven in `pixels` omzeilt de begrenzing. Gebruik voor de uitsnede canvaspixels.
+
+```rust,no_run
+use veyra::{Canvas, Color, Rect, Vec2};
+
+let mut c = Canvas::new(200, 120);
+c.with_clip(Rect::new(10., 10., 180., 100.), |paneel| {
+    paneel.clear(Color::BLUE);
+    paneel.with_clip(Rect::new(20., 30., 160., 60.), |lijst| {
+        lijst.draw_text("Regel 1", Vec2::new(22., 26.), Color::WHITE);
+    });
+});
+c.set_pixel(0, 0, Color::RED);
+```

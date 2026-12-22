@@ -8,7 +8,7 @@ De module `veyra::tilemap` bouwt bovenop [`Grid`](./grid.md), [`Animation`](./an
 
 - **Meerdere naamgegeven lagen (`TileLayer` & `Tilemap`):** Combineer ondergrond, paden, water, meubels/muren en uitschakelbare daken (`set_layer_visible_by_name("dak", false)`), elk met eigen `offset` en `parallax`.
 - **Statische én geanimeerde tegels (`Tile`, `TileAnimId`):** Plaats een gewone `Sprite` of een gedeelde `Animation` (met optionele `phase`-offset zodat watergolven of schermen niet allemaal exact synchroon knipperen), inclusief `flip_x` en `flip_y`.
-- **Automatische Camera-culling:** Een wereld van `200 × 200` (`40.000` cellen) tekent per frame alléén de ~`650` tegels die echt binnen de camera vallen, met exact dezelfde `camera.pixel_offset()` als je 2.5D sprites (nul pixel-trilling!).
+- **Zichtbare tegels** worden voor beide tekenroutes bepaald met de zoom, laagoffset, parallax en een marge van één tegel. Bouw de wachtrij bij elke camerabeweging opnieuw op. De sorteerdiepte blijft de wereldhoogte van het celmidden plus de verticale laagoffset en de gekozen `depth_bias`.
 - **2.5D Y-sorting integratie (`enqueue_layer_sorted`):** Schuif zichtbare muur-, hek- of meubeltegels rechtstreeks in je `SpriteDraw`-wachtrij zodat personages er zowel vóór als áchter langs kunnen lopen.
 - **Auto-tiling (`autotile_mask_4`, `autotile_mask_8`, `autotile_9slice`):** Ondersteunt zowel 16-tile bitmasks, 47-tile blob-terrains (met corner-gating) als `3×3` eiland-sheets.
 
@@ -16,7 +16,7 @@ De module `veyra::tilemap` bouwt bovenop [`Grid`](./grid.md), [`Animation`](./an
 
 ## 1. Een Tilemap met lagen, auto-tiling en geanimeerd water opbouwen
 
-```rust
+```rust,no_run
 use veyra::{
     Animation, AssetStore, Grid, Tile, Tilemap, autotile_9slice,
 };
@@ -79,7 +79,7 @@ fn bouw_kaart(store: &mut AssetStore) -> Result<Tilemap, String> {
 
 Voor een geloofwaardige 2.5D wereld teken je eerst de vloerlagen, sorteer je daarna de muur-/meubellaag samen met je speler en NPC's op Y-diepte, en teken je als laatste eventuele daken erbovenop:
 
-```rust
+```rust,no_run
 use veyra::{AssetStore, Camera2D, Canvas, Sprite, SpriteDraw, Tilemap, Vec2};
 
 fn teken_wereld(
@@ -97,7 +97,7 @@ fn teken_wereld(
     // 2. 2.5D muur-/heklaag (laag 2) samen met de speler op Y-diepte sorteren
     let mut queue = vec![SpriteDraw::new(speler_sprite, speler_pos)];
     map.enqueue_layer_sorted(2, &mut queue, cam, 6.0);
-    canvas.draw_sprites_sorted(store, &mut queue, cam.pixel_offset());
+    canvas.draw_sprites_sorted_with_camera(store, &mut queue, cam);
 
     // 3. Dak-laag (laag 3) helemaal bovenop (wordt automatisch overgeslagen als visible == false)
     map.draw_layer_with_camera(3, canvas, store, cam);
@@ -136,3 +136,19 @@ fn teken_wereld(
 | `map.draw_with_camera(canvas, store, &cam)` | Tekent alle zichtbare lagen met automatische camera-culling en geeft het aantal getekende tegels terug. |
 | `map.draw_layer_with_camera(idx, canvas, store, &cam)` | Tekent één specifieke laag met camera-culling. |
 | `map.enqueue_layer_sorted(idx, &mut queue, &cam, bias)` | Voegt zichtbare tegels van één laag toe aan een 2.5D `SpriteDraw`-wachtrij. |
+
+## Een cel kiezen na een vensterwijziging
+
+Maak in `Game::window_changed` de viewport opnieuw met de schaalmodus van de tekenbeurt. Reken in `update` de muispositie via de camera terug naar de kaart. Een klik op een balk of buiten de kaart geeft `None`. Dit voorbeeld gebruikt de basislaag zonder parallax. De integratietest `cargo test -p veyra --test viewport` vergelijkt de aangeklikte cel met de pixel in alle vier schaalmodi.
+
+```rust,no_run
+use veyra::{Camera2D, Input, MouseButton, PixelViewport, Tilemap};
+
+fn klik(input: &Input, view: PixelViewport, cam: &Camera2D, map: &Tilemap)
+    -> Option<(usize, usize)> {
+    if !input.is_mouse_just_pressed(MouseButton::Left) {
+        return None;
+    }
+    map.world_to_cell(cam.window_to_world(view, input.mouse_vec())?)
+}
+```

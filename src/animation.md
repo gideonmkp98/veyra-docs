@@ -19,7 +19,7 @@ Veyra splitst een animatie bewust in twee kleine onderdelen:
 
 Met `AssetStore::load_atlas` en `Atlas::row` laad en snijd je een animatiestrip in een paar regels:
 
-```rust
+```rust,no_run
 use veyra::{Animation, AssetStore};
 
 let mut store = AssetStore::new("sprites");
@@ -40,7 +40,7 @@ let pickaxe_swing = Animation::once(swing_atlas.row(&store, 0, 4)?, 12.0)?;
 
 Geef elk bewegend personage een eigen `Animator`. Verhoog die elke frame met `dt` (zodat een animatie bij 30 FPS en 144 FPS exact even snel loopt) en vraag tijdens het tekenen het huidige `Sprite`-frame op:
 
-```rust
+```rust,no_run
 use veyra::{Animation, Animator, AssetStore, Canvas, Color, Game, Input, Key, Vec2};
 
 struct Speler {
@@ -60,7 +60,7 @@ struct MijnGame {
 impl Game for MijnGame {
     fn update(&mut self, dt: f32, input: &Input) {
         // Start een eenmalige hak-beweging met Spatie
-        if input.just_pressed(Key::Space) && !self.speler.is_aan_het_hakken {
+        if input.is_key_just_pressed(Key::Space) && !self.speler.is_aan_het_hakken {
             self.speler.is_aan_het_hakken = true;
             self.speler.hak_anim.restart();
         }
@@ -76,7 +76,7 @@ impl Game for MijnGame {
         }
 
         // Normaal lopen: update de loop-animator alleen tijdens beweging
-        let loopt = input.is_down(Key::D);
+        let loopt = input.is_key_down(Key::D);
         if loopt {
             self.speler.pos.x += 80.0 * dt;
             self.speler.loop_anim.update(dt);
@@ -122,3 +122,26 @@ impl Game for MijnGame {
 | `animator.is_finished(&anim)` | Controleert of een `Once`-clip klaar is met afspelen. |
 | `animator.pause()` / `resume()` | Pauzeert of hervat het bijwerken van `elapsed`. |
 | `animator.reset()` / `restart()` | Zet `elapsed` terug naar `0.0` (`restart` haalt ook een pauze weg). |
+
+## Clips wisselen en gebeurtenissen verwerken
+
+Bewaar de naam of enum van de actieve clip in de game. `switch` herstart alleen bij een andere waarde. Deel de clip via een referentie tussen spelers. Gebruik per stap óf `advance` óf `update`. De iterator van `advance` levert elk binnengegaan frame, inclusief frame nul bij een nieuwe lus. Bij `Once` volgt één keer `Finished`. Een gepauzeerde animator levert geen gebeurtenissen.
+
+`timed` verwacht één positieve tijdsduur in seconden per frame. `fps()` geeft voor zulke clips het gemiddelde.
+
+```rust,no_run
+use veyra::{Animation, AnimationEvent, Animator, Sprite};
+
+fn lopen(frames: [Sprite; 3]) -> Result<(), String> {
+    let clip = Animation::timed(frames.to_vec(), &[0.1, 0.2, 0.1])?;
+    let mut speler = Animator::new();
+    let mut actief = "rust";
+    speler.switch(&mut actief, "lopen");
+    for event in speler.advance(&clip, 0.35) {
+        if event == AnimationEvent::Frame(2) {
+            println!("Voetstap");
+        }
+    }
+    Ok(())
+}
+```

@@ -17,7 +17,7 @@ Je kunt een eigen `enum` gebruiken als actie-type (aanrader: type-veilig, de com
 
 Dankzij `Binding` kun je **`Key` en `MouseButton` door elkaar** aan dezelfde actie koppelen:
 
-```rust
+```rust,no_run
 use veyra::{Canvas, Color, Game, Input, InputMap, Key, MouseButton, Rect, Vec2};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -86,6 +86,24 @@ impl Game for SpelerMetInputMap {
 
 ---
 
+### Eén actie vasthouden met meerdere knoppen
+
+Standaard telt elke gebonden knop afzonderlijk. Houd je W vast en laat je A los, dan kunnen `is_down` en `is_just_released` voor dezelfde actie allebei waar zijn. Met `set_combined` begint de actie bij de eerste druk en eindigt ze bij het loslaten van de laatste knop.
+
+```rust,no_run
+use veyra::{Commands, Key, MouseButton, Trigger};
+
+let mut commands = Commands::<[u32; 2]>::new();
+commands.bind("richten", Key::W).bind("richten", MouseButton::Right);
+commands.map_mut().set_combined("richten", true);
+commands.on_action("richten", Trigger::JustPressed, |tellers, _, _| tellers[0] += 1);
+commands.on_action("richten", Trigger::JustReleased, |tellers, _, _| tellers[1] += 1);
+```
+
+Gebruik op een losse `InputMap` dezelfde methode. Een snelle tik kan beide overgangen binnen één frame geven. Commands draaien in registratievolgorde, maximaal één keer per registratie per dispatch. Voor doorlopende toestand kun je elk frame `commands.map().is_down(input, "richten")` lezen. Bij focusverlies wist de engine de invoer zonder loslaatcommando. Lees daarom bij hervatten de actuele toestand opnieuw.
+
+Rechtstreekse knopcontroles via `Input` en `Commands::on` blijven afzonderlijk werken. Met `set_combined("richten", false)` herstel je het standaardgedrag.
+
 ## 2. `Commands` — Het Command Pattern (Closures én Structs)
 
 `Commands<S, A>` bevat intern óók een `InputMap<A>` (bereikbaar via `.bind(...)` en `.map()`), en voert geregistreerde commands uit op jouw game-state `S`.
@@ -93,14 +111,14 @@ impl Game for SpelerMetInputMap {
 ### Waarom een los `state`-veld zo fijn werkt in Rust (*Split Borrowing*)
 Door je spelwereld in `self.state` te bewaren en je bindings in `self.commands`, ziet de Rust borrow-checker dat het twee losse velden zijn. Daardoor kun je in één regel veilig schrijven:
 
-```rust
+```rust,ignore
 self.commands.dispatch(&mut self.state, dt, input);
 ```
 Helemaal zonder `RefCell` of globale `ServiceLocator`!
 
 ### Compleet voorbeeld: Named actions, closures, `Command`-structs en `CommandId`
 
-```rust
+```rust,no_run
 use veyra::{
     Canvas, Color, Command, CommandId, Commands, Game, Input, Key, MouseButton, Trigger, Vec2,
 };
@@ -131,7 +149,7 @@ struct FarmDemo {
 
 impl FarmDemo {
     fn new() -> Self {
-        let mut commands = Commands::new();
+        let mut commands = Commands::<FarmWorld>::new();
 
         // 1. Bind fysieke knoppen aan logische actie-namen
         commands
@@ -232,7 +250,7 @@ impl Game for FarmDemo {
 
 Omdat `Commands` geen globale singleton is maar een gewone struct, kun je meerdere instanties naast elkaar gebruiken en alleen degene `dispatch`-en die bij de huidige modus hoort:
 
-```rust
+```rust,ignore
 if self.world.inventory_open {
     self.inventory_commands.dispatch(&mut self.world, dt, input);
 } else {
@@ -240,3 +258,16 @@ if self.world.inventory_open {
 }
 ```
 Zo hoef je bij het openen of sluiten van een menu nooit handmatig toetsen te *unregisteren*.
+
+## Een actuele toetsaanwijzing
+
+`bindings` leent de koppelingen in registratievolgorde. Een onbekende actie geeft een lege slice. Lees de lijst opnieuw nadat de speler een toets heeft gewijzigd.
+
+```rust,no_run
+use veyra::{Binding, InputMap, Key};
+
+let mut acties = InputMap::new();
+acties.bind("springen", Key::Space);
+acties.clear_action("springen").bind("springen", Key::W);
+assert_eq!(acties.bindings("springen"), &[Binding::Key(Key::W)]);
+```

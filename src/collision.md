@@ -18,7 +18,7 @@ De module `veyra::collision` verzorgt 2D/2.5D botsingsdetectie, soepele *move-an
 
 Combineer een logisch terrein-[`Grid`](./grid.md) (bijv. water of muren) met vrij geplaatste `Rect`-obstakels (zoals bureaus, kasten of bomen):
 
-```rust
+```rust,no_run
 use veyra::{Grid, Rect, Vec2, move_and_slide_grid};
 
 #[derive(Clone, Copy, PartialEq)]
@@ -63,7 +63,7 @@ let nieuwe_hitbox = resultaat.rect;
 
 Met `TriggerZone<Id>` koppel je je eigen enum of ID (`Copy`) aan een rechthoek in de wereld:
 
-```rust
+```rust,no_run
 use veyra::{Rect, TriggerZone, Vec2, nearest_interactable, overlapping_triggers};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -101,7 +101,7 @@ for trigger in overlapping_triggers(speler_box, &zones) {
 
 ## 3. Zichtlijnen, Raycasts & Meubels plaatsen
 
-```rust
+```rust,no_run
 use veyra::{Rect, Vec2, is_rect_free, raycast_obstacles, segment_hits_any};
 
 let muren = [Rect::new(80.0, 0.0, 16.0, 120.0)];
@@ -141,3 +141,22 @@ if let Some((_muur_idx, hit)) = raycast_obstacles(Vec2::new(20.0, 40.0), Vec2::R
 | `TriggerZone::new(id, bounds)` | Koppelt een eigen `id` aan een wereld-`Rect`. |
 | `overlapping_triggers(actor, triggers)` | Itereert over alle `TriggerZone`s waar `actor` momenteel in staat. |
 | `nearest_interactable(pos, radius, facing, triggers)` | Kiest het beste interactie-doel binnen `radius` (met optionele kijkrichting `facing`). |
+
+## Botsingsvormen en stralen controleren
+
+Gebruik de camera waarmee je de wereld tekent. De lijnen zijn één canvaspixel breed. `debug_ray` verwacht twee wereldposities. Gebruik bij een treffer het snijpunt als eindpositie.
+
+```rust,no_run
+use veyra::{Camera2D, Canvas, Circle, Color, Grid, Rect, Vec2, raycast_rect};
+
+let mut canvas = Canvas::new(320, 180);
+let cam = Camera2D::from_size(320, 180).with_zoom(2.);
+let muur = Rect::new(150., 80., 16., 32.);
+let start = Vec2::new(110., 90.);
+canvas.debug_grid(&cam, &Grid::new(20, 12, 16., ()), Color::BLUE);
+canvas.debug_rect(&cam, muur, Color::RED);
+canvas.debug_circle(&cam, Circle::new(start, 5.), Color::WHITE);
+if let Some(hit) = raycast_rect(start, Vec2::new(1., 0.), 100., muur) {
+    canvas.debug_ray(&cam, start, hit.point, Color::YELLOW);
+}
+```

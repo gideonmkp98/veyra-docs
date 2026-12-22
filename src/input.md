@@ -42,7 +42,7 @@ De module `veyra::input` levert elk frame een `&Input` aan `Game::update(dt, inp
 
 ## Voorbeeld: Directe `WASD`, muisklik en hotbar-scroll
 
-```rust
+```rust,no_run
 use veyra::{Canvas, Color, Game, Input, Key, MouseButton, Rect, Vec2};
 
 struct DirectInputVoorbeeld {
@@ -89,7 +89,7 @@ impl Game for DirectInputVoorbeeld {
 
 Gebruik `Input::text()` in `update` voor een naamveld of zoekbalk. De geleende tekst bevat de afdrukbare tekens uit de toetsenbordgebeurtenissen van dit frame, inclusief herhaling. Veyra wist de buffer aan het einde van het frame en bij focusverlies. Bewaar de inhoud van het veld zelf. Verwerk toetsen zoals Backspace en Enter apart. De buffer is geen volledige IME-editor.
 
-```rust
+```rust,no_run
 use veyra::{Input, Key};
 
 fn wijzig_naam(naam: &mut String, input: &Input) {
@@ -103,3 +103,20 @@ fn wijzig_naam(naam: &mut String, input: &Input) {
 In het [voorbeeld met imgui-rs](dev_tools.md) verwerkt Dear ImGui zelf de tekst en de bewerkingstoetsen.
 
 Zie [Tekstvelden](./text_edit.md) voor een bewerkbare regel met selectie en klembord.
+
+## Knoppen vasthouden en slepen
+
+`held_seconds` telt vanaf het eerste frame van de druk. `key_presses` telt de eerste druk één keer en daarna alle verstreken herhalingen, ook bij een lang frame. De vertraging en het interval zijn in seconden. Alleen de echte druk zet `is_key_just_pressed`. De herhaling gebruikt de verstreken tijd vóór begrenzing van de simulatiestap.
+
+`shift` en `ctrl` lezen beide kanten van het toetsenbord. `shortcut` gebruikt Command op macOS en elders Ctrl zonder rechter Alt, zodat AltGr tekst kan invoeren. `mouse_delta` is de verplaatsing in vensterpixels sinds het vorige frame. Na het overschrijden van de drempel blijft `is_dragging` actief tot loslaten of focusverlies.
+
+```rust,no_run
+use veyra::{Input, Key, MouseButton, Vec2};
+
+fn bedien(input: &Input, rij: &mut usize, positie: &mut Vec2) {
+    *rij += input.key_presses(Key::Down, 0.4, 0.08);
+    if input.is_dragging(MouseButton::Left, 4.0) {
+        *positie += input.mouse_delta();
+    }
+}
+```

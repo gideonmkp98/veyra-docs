@@ -2,6 +2,8 @@
 
 In dit hoofdstuk zet je in een paar minuten een nieuw spelproject op binnen de Veyra-workspace en bouw je er een losse `.exe` van.
 
+Heb je de projectmappen nog niet? Begin dan bij [Repositorystructuur en workspace](./workspace.md). Voor een ZIP met alle spelbestanden heb je ook [Veyra Tools](./tools.md) nodig.
+
 ---
 
 ## 1. Nieuw game-project toevoegen aan de workspace
@@ -30,7 +32,7 @@ veyra = { path = "../../veyra" }
 
 Implementeer de `Game`-trait met een `update`- en `draw`-methode en start het venster via `run_game`:
 
-```rust
+```rust,no_run
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use veyra::{Canvas, Color, Game, Input, Key, Vec2, WindowConfig, run_game};
@@ -98,10 +100,20 @@ Gebruik altijd `--release` voor een geoptimaliseerde binary (de software-rendere
 cargo build --release -p mijn_game
 ```
 
-Je kant-en-klare executable staat daarna op:
+Op Windows vind je de executable bij de standaardinstellingen op het volgende pad.
 
 ```text
 target\release\mijn_game.exe
 ```
 
 > **Tip (`windows_subsystem`):** De regel `#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]` bovenaan `main.rs` zorgt ervoor dat je tijdens `cargo run` wél gewoon terminal-output ziet, maar dat bij dubbelklikken op de release-`.exe` geen zwart CMD-venster achter je game opent. Op macOS wordt dit attribuut automatisch genegeerd.
+
+## 4. Een game met assets delen
+
+Cargo kopieert externe sprites en andere losse bestanden niet automatisch mee. Installeer [Veyra Tools](./tools.md) en probeer eerst Clover Crossing, dat de pakketconfiguratie en snapshotfunctie demonstreert.
+
+```powershell
+py -3 tools/portable.py sprite_example
+```
+
+Op macOS gebruik je `python3 tools/portable.py sprite_example`. De ZIP komt standaard in `target/portable/`. Volg voor `mijn_game` eerst [Portable builds](./portable.md) om de feature, assetpaden, metadata en snapshotfunctie toe te voegen.

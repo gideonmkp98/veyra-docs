@@ -7,6 +7,10 @@
 - [Snelstart & Eerste Game](./quickstart.md)
 - [Architectuur & Frame-Loop](./architecture.md)
 
+# Ontwikkelrichtlijnen
+
+- [Agent & Ontwikkelrichtlijnen](./agent_regels.md)
+
 # Kernmodules
 
 - [Venster & Configuratie](./window.md)
@@ -22,8 +26,21 @@
 - [Tekst & Fonts](./text.md)
   - [Lay-out, opmaak en effecten](./text_layout.md)
   - [Tekstvelden](./text_edit.md)
+- [Interface, focus en scrollen](./ui.md)
+- [Scènes en overgangen](./scene.md)
+- [Simulatietijd en timers](./time.md)
+- [Savegames en instellingen](./save.md)
+- [Muziek en geluidseffecten](./audio.md)
 - [Input: Basis (Hardware)](./input.md)
 - [Input: Actions & Commands](./actions.md)
+
+# Ontwikkeltools
+
+- [Veyra Tools installeren](./tools.md)
+- [Repositorystructuur en workspace](./workspace.md)
+- [Portable builds](./portable.md)
+- [De tools testen](./tools_testing.md)
+- [Toekomstige distributietools](./distribution.md)
 
 # Voorbeelden
 

@@ -25,7 +25,7 @@ Bestaande aanroepen met `TextStyle::new` en de builders blijven werken. Gebruik 
 
 Voor de 3 ingebouwde fonts kun je meteen op `Canvas` tekenen en tekst opmeten:
 
-```rust
+```rust,no_run
 use veyra::{Canvas, Color, FontId, Rect, TextStyle, Vec2, measure_text};
 
 fn teken_hud(canvas: &mut Canvas) {
@@ -61,7 +61,7 @@ fn teken_hud(canvas: &mut Canvas) {
 
 Wil je eigen lettertypes laden of meerkleurige dialoogtekst met automatische *word-wrap* tekenen, maak dan één `FontStore` aan in je game-state:
 
-```rust
+```rust,no_run
 use veyra::{
     Canvas, Color, FontStore, Rect, TextRenderMode, TextSpan, TextStyle, Vec2,
 };
@@ -125,3 +125,7 @@ fn laad_eigen_fonts() -> Result<FontStore, String> {
 | `canvas.draw_text_styled` / `draw_text_in_rect` | Tekent met `TextStyle` (en *word-wrap* binnen `Rect`) voor ingebouwde fonts. |
 | `canvas.draw_text_font` / `draw_text_rect_font` | Zelfde, maar met ondersteuning voor geladen `.ttf`/sprite-fonts uit `&FontStore`. |
 | `canvas.draw_spans_rect(&fonts, &spans, rect, stijl)` | Tekent meerkleurige `TextSpan`s met automatische *word-wrap* binnen `rect`. |
+
+## De 5×7-letters van de voorbeeldgames
+
+PixelOffice, Shardfall en Game Dev Sim delen `examples/common/font_5x7.rs`. Hun tekens staan zes kolommen uit elkaar en hebben zeven zichtbare rijen. Een aantal letters en leestekens, waaronder I, N en het dollarteken, wijken af van de ingebouwde 5×8-letters. Een spritefont vraagt een aparte texture. Het gedeelde patroon behoudt ook de oorspronkelijke afronding bij niet-gehele schaalfactoren en laat onbekende tekens leeg.

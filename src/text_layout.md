@@ -4,7 +4,7 @@ Een dialoog, knop of scorebord hoeft zijn regels alleen opnieuw te berekenen als
 
 ## Een dialoog laten verschijnen
 
-```rust
+```rust,no_run
 use veyra::{Canvas, Color, FontStore, Rect, TextLayout, TextOverflow, TextStyle};
 
 fn dialoog(fonts: &FontStore) -> TextLayout {
@@ -48,7 +48,7 @@ Gebruik `Some(breedte)` bij het voorbereiden van een lay-out voor een tekstvak. 
 
 ## Kleuren, animatie en pictogrammen
 
-```rust
+```rust,no_run
 use veyra::{AssetStore, Canvas, Color, FontStore, Rect, TextStyle, Texture};
 
 fn main() -> Result<(), String> {

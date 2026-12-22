@@ -12,7 +12,7 @@ De module `veyra::sprite` breidt [`Canvas`](./canvas.md) uit met methodes om gel
 - Sprites die deels of helemaal buiten het scherm vallen worden veilig geclipt zonder crashes.
 - Met `flip_x = true` spiegel je een zijwaartse loop-animatie horizontaal (zodat één `walk_side.png` zowel naar rechts als naar links kan lopen).
 
-```rust
+```rust,no_run
 use veyra::{AssetStore, Canvas, Color, Vec2};
 
 fn teken_speler(canvas: &mut Canvas, assets: &AssetStore, speler_sprite: veyra::Sprite) {
@@ -35,7 +35,7 @@ Zet daarvoor bij zowel je speler als bomen/gewassen/dieren de `pivot` onderaan b
 - Met `.with_flip_x(true)` spiegel je de sprite horizontaal.
 - Met `.with_depth(waarde)` kun je handmatig afwijken (bijv. voor platte vloerschaduwen of overvliegende vogels).
 
-```rust
+```rust,no_run
 use veyra::{AssetStore, Canvas, Sprite, SpriteDraw, Vec2};
 
 fn teken_wereld(
@@ -74,7 +74,7 @@ Voor `16×16` pixel-art wil je intern op een vaste, lage resolutie tekenen (bijv
 
 ### Compleet voorbeeld: Virtueel `480×270` pixel-art spel met muis-interactie
 
-```rust
+```rust,no_run
 use veyra::{
     AssetStore, Atlas, Canvas, Color, Game, Input, InputMap, Key, MouseButton,
     PixelViewport, Rect, Sprite, SpriteDraw, Vec2, WindowConfig, run_game,
@@ -174,3 +174,61 @@ fn main() {
     }
 }
 ```
+
+## Tekenen met zoom
+
+Geef de positie van het anker in wereldcoördinaten door. De camera projecteert beide randen van de sprite voordat de engine ze afrondt. Zo blijven aangrenzende tegels aansluiten. Gebruik `SpriteDraw::new` om alle velden met hun standaardwaarden te vullen. Bij een bestaande struct literal zijn ook `flip_y`, `scale`, `tint` en `transparency` nodig.
+
+```rust,no_run
+use veyra::{AssetStore, Camera2D, Canvas, Sprite, SpriteDraw, Vec2};
+
+fn teken(canvas: &mut Canvas, store: &AssetStore, sprite: Sprite, camera: &Camera2D) {
+    let item = SpriteDraw::new(sprite, Vec2::new(32.0, 48.0)).with_flip_y(true);
+    canvas.draw_sprite_with_camera(store, item, camera);
+}
+```
+
+## Vensterschaling en muisposities
+
+Bewaar de teruggegeven viewport na elke tekenbeurt. Gebruik diezelfde viewport voor de muis, ook na een resize. Een positie op een balk geeft `None`.
+
+```rust,no_run
+use veyra::{Canvas, Color, ScaleMode, Vec2};
+
+let wereld = Canvas::new(432, 240);
+let mut venster = Canvas::new(1920, 1080);
+let beeld = wereld.present_to_with_mode(&mut venster, Color::BLACK, ScaleMode::Fit);
+assert_eq!((beeld.width, beeld.height), (1920, 1067));
+let p = beeld.window_to_canvas(Vec2::new(960.0, 540.0)).unwrap();
+assert_eq!((p.x as usize, p.y as usize), (216, 120));
+```
+
+| Modus | Resultaat |
+| --- | --- |
+| `IntegerFit` | Standaard van `present_to`. Vergroot in gehele stappen en verkleint proportioneel. In het voorbeeld wordt dit 1728 × 960. |
+| `Fit` | Past het hele beeld proportioneel in het venster met eventuele balken. |
+| `Stretch` | Vult het venster en schaalt beide assen onafhankelijk. |
+| `Fill` | Vult het venster proportioneel en snijdt het overschot aan beide zijden af. De muisconversie houdt rekening met de uitsnede. |
+
+Met `PixelViewport::with_mode(432, 240, 1920, 1080, ScaleMode::Fit)` kun je dezelfde indeling vooraf berekenen.
+
+## Schaal, kleur en dekking
+
+De schaal werkt rond de pivot. Een waarde van 1,5 met camerazoom 2 geeft drie schermpixels per bronpixel. Veyra rondt pas de geprojecteerde randen af. Een schaal van nul of lager slaat de sprite over.
+
+```rust,no_run
+use veyra::{AssetStore, Camera2D, Canvas, Color, Sprite, SpriteDraw, Vec2};
+
+fn teken(store: &AssetStore, canvas: &mut Canvas, camera: &Camera2D, sprite: Sprite) {
+    let item = SpriteDraw::new(sprite, Vec2::new(80.0, 60.0))
+        .with_scale(1.5)
+        .with_tint(Color::rgb(120, 200, 255))
+        .with_transparency(0.5)
+        .with_flip_x(true);
+    canvas.draw_sprite_with_camera(store, item, camera);
+}
+```
+
+De tint vermenigvuldigt de kleurkanalen van de bron. Wit behoudt de originele kleuren. Het argument van `with_transparency` is de **dekking**. Bij 1 blijft de oorspronkelijke alfa behouden, bij 0,5 halveert die en bij 0 blijft het canvas onaangeroerd. Ook de alfa van de tint telt mee.
+
+Gebruik `canvas.draw_sprite_item(store, item)` voor schermcoördinaten. Dezelfde opdracht past in de wachtrij van `draw_sprites_sorted` en `draw_sprites_sorted_with_camera`. De standaardwaarden zijn schaal 1, wit en dekking 1.

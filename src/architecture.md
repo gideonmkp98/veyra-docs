@@ -32,9 +32,9 @@ Elk frame doorloopt de engine in `game.rs` exact deze vaste volgorde:
 ## Belangrijke ontwerpkeuzes in de loop
 
 ### 1. Waarom `update` en `draw` gescheiden zijn
-In de `Game`-trait:
+De kern van de `Game`-trait staat hieronder. De [optionele venstermethoden](window.md) geven vóór `update` de afmetingen en focus door en verwerken daarna een afsluitverzoek, titel of schermmodus.
 
-```rust
+```rust,ignore
 pub trait Game {
     fn update(&mut self, dt: f32, input: &Input);
     fn draw(&mut self, canvas: &mut Canvas);
@@ -56,7 +56,7 @@ In plaats van een drukke `while`-loop of `thread::sleep` gebruikt Veyra `Control
 - Als een frame ooit langer duurt dan `1 / target_fps`, reset de klok netjes naar `now + interval` in plaats van achterstallige frames in een snelle burst in te halen.
 
 ### 4. Timing van `end_frame()`
-Toetsaanslagen en muisklikken komen *tussen* twee frames binnen vanuit het besturingssysteem. Daarom worden `just_pressed`, `just_released` en `scroll_delta` pas **helemaal aan het einde van het frame** (ná `Game::update` en `Game::draw`) gewist, terwijl `is_key_down` en `mouse_pos` gewoon behouden blijven.
+Toetsaanslagen en muisklikken komen *tussen* twee frames binnen vanuit het besturingssysteem. Daarom worden `just_pressed`, `just_released` en `scroll_delta` aan het einde van elke framepoging gewist, ook bij een mislukte resize of een afsluitverzoek, terwijl `is_key_down` en `mouse_pos` gewoon behouden blijven.
 
 ### 5. FPS-limiet tijdens het spelen
 
@@ -64,7 +64,7 @@ Veyra vraagt bij het starten en na iedere `update` via `Game::frame_limit` naar 
 
 Druk in dit voorbeeld op F om tussen 60 en 144 FPS te wisselen. De achtergrondkleur geeft aan welke limiet actief is.
 
-```rust
+```rust,no_run
 use veyra::{Canvas, Color, Game, Input, Key, WindowConfig, run_game};
 
 struct Demo { snel: bool }
@@ -91,3 +91,18 @@ fn main() {
 }
 ```
 
+## Framestatistieken
+
+Roep `FrameStats::record` één keer per tekenbeurt aan met een echt tijdstip. Sprite Example en Game Dev Sim gebruiken deze meting. De eerste aanroep zet het beginpunt. Na minimaal een halve seconde komen de gemiddelde milliseconden en fps van dezelfde meetperiode beschikbaar. Tot dan geven beide methoden `None`. Begin bij een andere belasting met `FrameStats::default()`. De cijfers meten de frequentie van tekenbeurten, niet de tijd op de GPU.
+
+```rust,no_run
+use std::time::Instant;
+use veyra::FrameStats;
+
+fn meet(stats: &mut FrameStats) {
+    stats.record(Instant::now());
+    if let (Some(fps), Some(ms)) = (stats.fps(), stats.frame_ms()) {
+        println!("{fps:.1} fps, {ms:.2} ms");
+    }
+}
+```

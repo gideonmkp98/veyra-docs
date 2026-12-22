@@ -26,7 +26,7 @@ cargo run --release -p dev_tools
 
 Bij een immediate-mode interface beschrijft de code elk frame welke widgets zichtbaar zijn. De game bewaart de zoomwaarde. De regelaar krijgt via `&mut` tijdelijk toegang om die waarde te wijzigen. Beide vensters kunnen zo dezelfde variabele bewerken.
 
-```rust
+```rust,ignore
 fn zoompanelen(ui: &imgui::Ui, zoom: &mut f32) {
     for titel in ["Simulatie", "Voorbeeld"] {
         ui.window(titel).build(|| {

@@ -10,7 +10,7 @@ Elke tekenfunctie op [`Canvas`](./canvas.md) werkt met `Color` (`r`, `g`, `b`, `
 
 ### Aanmaken van kleuren
 
-```rust
+```rust,no_run
 use veyra::Color;
 
 const ACHTERGROND: Color = Color::hex(0x101727);        // 24-bit RGB (alpha = 255)
@@ -59,7 +59,7 @@ const WIT: Color         = Color::WHITE;
 
 ## Compleet voorbeeld: Beweging, AABB-collision en transparante highlight
 
-```rust
+```rust,no_run
 use veyra::{
     Canvas, Color, Game, Input, InputMap, Key, Rect, Vec2, WindowConfig, run_game,
 };

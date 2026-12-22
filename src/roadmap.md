@@ -6,6 +6,27 @@ Overzicht van wat al klaarstaat in `veyra` en welke modules de volgende stappen 
 
 ## Afgerond
 
+- [x] [Toetsherhaling, modifiers en slepen](input.md) en [uitleesbare bindings](actions.md).
+- [x] [Tekstselectie met de muis, woordnavigatie en bevestiging](text_edit.md).
+- [x] [Geneste tekengebieden](canvas.md) voor geometrie, tekst, sprites en tegels.
+- [x] [Animatiewissels, frameduren en gebeurtenissen](animation.md).
+- [x] [Zoomanker en volgzone](camera.md) en [rasterzoekopdrachten](grid.md).
+- [x] [Onderscheidbare assetfouten en veilig herladen](assets.md).
+- [x] [Botsingsvormen tekenen](collision.md) en [framestatistieken](architecture.md).
+- [x] [Gedeelde 5×7-letters](text.md), [handboekcontrole](agent_regels.md) en [tegelkeuze na resize](tilemap.md).
+
+- [x] [Vensterbediening](window.md) met instelbare sneltoets, focus, resize, titel en gecontroleerd afsluiten.
+- [x] [Schaal, tint en dekking](sprites.md) voor losse en gesorteerde sprites.
+
+- [x] [Vier schaalmodi en bijpassende muisconversie](sprites.md) voor virtuele canvassen.
+
+- [x] [Vensterfouten melden en invoer veilig afhandelen bij herstel](window.md).
+
+- [x] [Gezamenlijke actiestatus voor toetsenbord en muis](actions.md) in `InputMap` en `Commands`.
+
+- [x] [Camerazoom voor sprites](sprites.md) en [tegels met parallax, spiegeling en Y-sortering](tilemap.md).
+- [x] [Texturebuffers, handles en spriteregio’s controleren](assets.md) en [ongeldige gridcoördinaten afwijzen](grid.md).
+
 - [x] **`canvas.rs`** — Software pixelbuffer (`Canvas`) met `clear`, `set_pixel`, `fill_rect`/`fill_bounds` en `stroke_rect`/`stroke_bounds`.
 - [x] **`window.rs`** — `WindowConfig` (FPS-limiet, Escape-instelling), `softbuffer`-presentatie en `run_window`.
 - [x] **`game.rs`** — `Game`-trait (`update` / `draw`), `dt`-meting en energiezuinige frame-pacing via `run_game` en een instelbare FPS-limiet tijdens het spelen via `Game::frame_limit`.
@@ -24,30 +45,28 @@ Overzicht van wat al klaarstaat in `veyra` en welke modules de volgende stappen 
 - [x] Opmaak met geneste tags, inline sprites, kleurverloop, randbreedte, golf- en trileffecten.
 - [x] [TextEdit](./text_edit.md) met toetsenbordselectie, grafeemlimiet, horizontaal scrollen en optioneel systeemklembord.
 - [x] **[Orbit Lab](./dev_tools.md)** — Voorbeeld met `imgui-rs`, objectinspectie en frametijden op `Canvas`.
+- [x] [Agent & Ontwikkelrichtlijnen](./agent_regels.md) — documentatie- en ontwikkelregels voor agents en mensen.
 
 ---
 
 ## Aanbevolen volgorde voor spritegames
 
-Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-animaties](./animation.md), [Camera2D](./camera.md), [Grid](./grid.md), [Tilemap](./tilemap.md), [Botsingen & Interactie](./collision.md) en [Tekst & Fonts](./text.md) is Fase 1 afgerond en de tekstlaag van Fase 2 klaar. Voor `sprite_example` is de aanbevolen vervolgstap **audio → renderer** (en in Fase 2 `ui.rs`, `scene.rs`, `time.rs` en `save.rs`). De keuze van sprites, bewegingen en geluiden blijft bij de game.
+Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-animaties](./animation.md), [Camera2D](./camera.md), [Grid](./grid.md), [Tilemap](./tilemap.md), [Botsingen & Interactie](./collision.md) en [Tekst & Fonts](./text.md) is Fase 1 afgerond en de modules voor tekst, UI, scènes, tijd, opslag en audio van Fase 2 klaar. Voor `sprite_example` is de aanbevolen vervolgstap **renderer**. De keuze van sprites, bewegingen en geluiden blijft bij de game.
 
 ---
 
 ## Fase 2 — UI, Scènes, Tijd, Opslag & Audio (Speelbare Vertical Slice)
 
-- [ ] **`ui.rs` — Herbruikbare 2D Interface**
-  - Herbruikbare UI-bouwstenen bovenop `text.rs` met **focus en lagen**: vensters/panelen, knoppen, lijsten, scrollgebieden, dialoogvensters en focusbeheer voor `TextEdit` (gekoppeld aan `Input::text()`, `scroll_y()` en `PixelViewport`).
-- [ ] **`scene.rs` — Scènes & Overgangen**
-  - Nette scene-structuur / scene-stack om tussen kamers, gebieden en menu's te wisselen met behoud van wereld- en spelstatus en ondersteuning voor in-/uitgangen (spawnpoints).
-- [ ] **`time.rs` — Simulatietijd (`SimClock`)**
-  - Een klok die je kunt **pauzeren en versnellen** (`0×`, `1×`, `2×`, `4×`) voor game- en simulatielogica, terwijl de ruwe `dt` voor UI, tekstinvoer en camera gewoon soepel doorloopt.
-- [ ] **`save.rs` & `settings.rs` — Opslaan, Laden & Instellingen**
-  - Versie-veilige savegames waarmee een game zijn eigen spelstatus betrouwbaar naar schijf wegschrijft en herstelt.
-  - Persistente engine-/spelinstellingen (resolutie/fullscreen, FPS-limiet, audiovolumes en aanpasbare keybindings).
-- [ ] **`audio.rs` & Portable Builds — Geluid, Muziek & Distributie**
-  - Muziek en geluidseffecten met aparte volumeregeling per kanaal (master / muziek / sfx).
-  - Test in `sprite_example` of achtergrondmuziek blijft doorlopen terwijl korte effecten voor verzamelen, mijnen en vissen elkaar kunnen overlappen.
-  - **Portable `.exe`-builds:** Automatische asset-resolutie relatief aan het uitvoerbare bestand (`current_exe`), zodat een gezipte build op elke andere Windows- of macOS-machine direct start zonder ontwikkeltools.
+- [x] [Herbruikbare 2D-interface](./ui.md) met thema’s, panelen, knoppen, schuifregelaars, tekstvelden, focus, scrollgebieden en dialoogvensters. Probeer `cargo run -p ui_showcase`.
+- [x] [Scènes en overgangen](./scene.md) met gedeelde spelstatus, pauzelagen, invoerafhandeling, ingangen en visuele overgangen. Start `cargo run -p scene_showcase`.
+- [x] [Simulatietijd en timers](./time.md) met pauze, snelheden, onafhankelijke klokken, timers, cooldowns, vaste stappen en kalendergebeurtenissen.
+- [x] [Savegames en instellingen](./save.md) met versiecontrole, veilig vervangen van bestanden, vensterformaat, volledig scherm, FPS-limiet, volumes en aanpasbare toetsen en muisknoppen.
+- [x] [Muziek en geluidseffecten](./audio.md) met master-, muziek- en effectvolume. De mixertest in `sprite_example` controleert dat de muziek doorspeelt onder de drie overlappende effecten voor verzamelen, mijnen en vissen.
+- [x] [Menu’s van Clover Crossing](./ui.md#in-de-praktijk-met-clover-crossing) met automatische indeling, selectievakjes, profielvelden en scrollbare lijsten voor winkel en inventaris.
+- [x] Integratie in `sprite_example` met schermovergangen, dagcyclus, groeisnelheid, drie opslagvakken, automatisch opslaan, geluid en toetsinstellingen. Zie [het spelprofiel](./save.md#clover-crossing).
+- [x] [Portable builds](./portable.md) op Windows x86_64. De pakkettest controleert de ZIP buiten de repository, Unicode in paden, ontbrekende sprites en beide varianten van `--assets`. De profieltest controleert instellingen, handmatige saves en autosaves na verplaatsing.
+- [x] [Veyra Tools installeren](./tools.md), [de workspace inrichten](./workspace.md) en [de tools testen](./tools_testing.md) zijn gedocumenteerd.
+- [ ] [Platformcontrole](./portable.md#controle-per-platform) voor portable builds. Bouw en test op macOS met Intel en Apple Silicon. Controleer op schone machines zonder ontwikkeltools de start via Verkenner en Finder, invoer, geluid en het herladen van een save.
 
 ---
 
@@ -98,4 +117,4 @@ Bovenop de `wgpu`-backend groeit Veyra door naar 3D-ondersteuning:
 - [ ] **`Camera3D` & Depth-buffer** — Perspectief- en orthografische projectie, frustum-instellingen en Z-buffer dieptetests.
 - [ ] **Meshes, Materialen & 3D Belichting** — Vertex-/index-buffers, textured 3D-meshes (bijv. kubussen, vlakken en OBJ/glTF-modellen) en basisbelichting (directional / point lights).
 - [ ] **Hybride 2.5D ("HD-2D") & Volledig 3D** — Mogelijkheid om zowel volledig 3D-scènes te bouwen als 2D pixel-art billboards in een echte belichte 3D-omgeving te plaatsen.
-- [ ] **Optionele Release-integraties** — Los te koppelen platform-modules zoals Steam-achievements en Steam Cloud.
+- [ ] [Optionele distributie en platformintegraties](./distribution.md) zoals SteamPipe, Steam-achievements en Steam Cloud.

@@ -88,7 +88,8 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
 - [x] **[Gamepads](./gamepad.md)** met optionele Cargo-feature `gamepad`
   - Knoppen in `Binding`, `InputMap` en `Settings`, analoge sticks en triggers.
   - [ ] Test met fysieke controllers op Windows en macOS, inclusief loskoppelen en opnieuw verbinden.
-- [ ] **Toegankelijkheid** met UI-schaling en lokalisatie-helpers.
+- [x] **[UI-schaling](./ui.md#de-interface-schalen)** voor widgets, tekstvelden, muisinvoer en scrollgebieden.
+- [ ] **Lokalisatie** met helpers voor meertalige interfaces.
 
 ### Prestaties van de CPU-renderer meten
 

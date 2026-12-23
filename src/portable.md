@@ -130,7 +130,7 @@ Het script doet het volgende:
    - **Windows:** `Clover Crossing/CloverCrossing.exe`, `assets/…` en `README.txt`.
    - **macOS:** `Clover Crossing/Clover Crossing.app/Contents/{Info.plist, MacOS/CloverCrossing, Resources/assets/…}` en `README.txt`.
 4. Het maakt een snapshot vanuit een lege werkmap en controleert de PNG-signatuur en de afmetingen. Daarna test het de ontbrekende `required_probe`.
-5. Het maakt de ZIP (op Windows met `zipfile`, op macOS met `ditto`), pakt die opnieuw uit onder `Test spellen/Één dorp` in een tijdelijke map en herhaalt alle controles vanuit een andere werkmap.
+5. Het maakt de ZIP met `zipfile`, pakt die opnieuw uit (op macOS met `ditto`) onder `Test spellen/Één dorp` in een tijdelijke map en herhaalt alle controles vanuit een andere werkmap.
 6. Pas daarna vervangt het `target/portable/<executable>-<versie>-<host>.zip` in één stap. Mislukt er iets, dan blijft een eerder archief ongewijzigd en worden de tijdelijke mappen opgeruimd.
 
 ### Portable developmentbuild
@@ -165,7 +165,7 @@ Test daarna dubbelklikken op een schone machine zonder ontwikkeltools. Pak de ZI
 
 ### Testresultaat op Apple Silicon
 
-Op 24 december 2026 slaagden op een Apple M4 met macOS 27.0 de profieltest na verplaatsing en de volledige pakketcontrole, inclusief snapshots na uitpakken. De uitgepakte arm64-app startte via macOS Launch Services op de ontwikkelmachine. Twee tests met accenten in ZIP-bestandsnamen faalden met `ditto` als inpaktool. Met de lokaal geteste wijziging naar `zipfile` voor het inpakken slagen alle 18 tests en slaagt de volledige pakketcontrole opnieuw. De interactieve controle op een schone Mac blijft open.
+Op 24 december 2026 slaagden op een Apple M4 met macOS 27.0 de profieltest na verplaatsing en de volledige pakketcontrole, inclusief snapshots na uitpakken. De uitgepakte arm64-app startte via macOS Launch Services op de ontwikkelmachine. Twee tests met accenten in ZIP-bestandsnamen faalden met `ditto` als inpaktool. Sinds de overstap naar `zipfile` voor het inpakken slagen alle 18 tests en de volledige pakketcontrole. De interactieve controle op een schone Mac blijft open.
 
 ## Publiceren
 

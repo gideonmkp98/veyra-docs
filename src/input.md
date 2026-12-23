@@ -32,6 +32,7 @@ De module `veyra::input` levert elk frame een `&Input` aan `Game::update(dt, inp
 | `input.is_mouse_just_released(button)` | `bool` | Muisknop is dit frame net losgelaten |
 | `input.mouse_vec()` | `Vec2` | Huidige cursorpositie als [`Vec2`](./math_and_color.md) |
 | `input.mouse_pos()` | `(f32, f32)` | Huidige `(x, y)` cursorpositie in canvas-pixels |
+| `input.window_scale_factor()` | `f32` | Fysieke pixels per logisch vensterpunt. Buiten een venster is de waarde `1.0`. |
 | `input.mouse_x()` / `input.mouse_y()` | `f32` | Losse X- of Y-coördinaat van de cursor |
 | `input.scroll_vec()` | `Vec2` | Scroll-hoeveelheid dit frame als [`Vec2`](./math_and_color.md) |
 | `input.scroll_delta()` | `(f32, f32)` | Scroll-hoeveelheid `(dx, dy)` in **dit frame** (werkt op muiswiel én macOS trackpad) |

@@ -27,6 +27,10 @@ cargo run --release -p sprite_example --features imgui
 Druk op **F10** om het venster te openen of te sluiten. Je kunt het aan de
 titelbalk verplaatsen en aan de hoek groter maken.
 
+ImGui gebruikt logische vensterpunten voor de lay-out. Op een Retina-scherm
+met schaalfactor 2 krijgt een paneel van 450 punten 900 fysieke pixels.
+De cursor wordt naar dezelfde logische coördinaten omgerekend.
+
 | Tab | Gebruik |
 | --- | --- |
 | Scene | Bekijk de actieve scène, stapeldiepte en aantallen objecten en sprites. |
@@ -149,6 +153,8 @@ Sluit elk geopend frame één keer af. Gebruik `Gui::render` voor de
 CPU-renderer of `Gui::draw_data` om de tekenlijsten zelf te verwerken.
 De panelen werken met `imgui::Ui` en hebben geen toegang tot canvaspixels.
 De CPU-renderer gebruikt textuur-ID 1 voor de lettertypeatlas en daarna
-de index in de opgegeven assetstore plus 2. Hij ondersteunt één venster
-op fysieke pixelgrootte en slaat eigen rendercallbacks over.
+de index in de opgegeven assetstore plus 2. Hij zet posities en clipgebieden
+via de framebuffer-schaal om naar fysieke canvaspixels en slaat eigen
+rendercallbacks over. Geef aan `Gui::begin` de fysieke canvasafmetingen,
+zoals de maten uit `Game::window_changed`.
 De daadwerkelijke `wgpu`-backend staat gepland voor fase 4.

@@ -80,6 +80,8 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
   - De Cargo-feature `imgui` staat standaard uit. [Orbit Lab](./dev_tools.md) en Clover Crossing delen invoer en CPU-rendering. De spelinterface blijft in `ui.rs`.
   - F10 opent in Clover Crossing met `--features imgui` de scène- en objectinspectie, assetbrowser, animatieviewer, camera, profiler en console. De game bepaalt welke eigenschappen bewerkbaar zijn.
   - [x] Windows-build met en zonder de feature.
+  - [x] ImGui opent op macOS volgens de praktijktest.
+  - [x] Schaal ImGui-layout, tekengebied en muisinvoer mee met de DPI-schaal van het venster.
   - [ ] Controleer op macOS beide builds, de Command-toets, scrollen, tekstinvoer en weergave op Retina.
 - [x] **[2D-particles](./particles.md)** in `particles.rs`
   - Begrensde emitters voor uitbarstingen en doorlopende effecten met versnelling, kleurverloop en cameraschaling.
@@ -87,6 +89,7 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
   - Dag- en avondtinten, gekleurde puntlichten en harde schaduwen van rechthoekige obstakels.
 - [x] **[Gamepads](./gamepad.md)** met optionele Cargo-feature `gamepad`
   - Knoppen in `Binding`, `InputMap` en `Settings`, analoge sticks en triggers.
+  - [x] Controllerinvoer bevestigd in een praktijktest.
   - [ ] Test met fysieke controllers op Windows en macOS, inclusief loskoppelen en opnieuw verbinden.
 - [x] **[UI-schaling](./ui.md#de-interface-schalen)** voor widgets, tekstvelden, muisinvoer en scrollgebieden.
 - [x] **[Lokalisatie](./localization.md)** met JSON-taalbestanden, taalkeuze, terugval per tekst en benoemde parameters.
@@ -97,7 +100,7 @@ De overstap naar centrale spriteweergave maakt het mogelijk om alle games tegeli
 
 - [x] **[CPU-nulmeting](./render-benchmarks.md)** — Meet tekenen en schalen bij 0, 500 en 5.000 sprites met `cargo bench -p veyra --bench render`.
 
-- [ ] **Vergelijking in de game** — Start vanuit de workspace een releasebuild en kies **Performance** in het hoofdmenu.
+- [x] **[Vergelijking in de game](./render-benchmarks.md#meting-in-clover-crossing)** — Windows-meting bij 0, 500 en 5.000 sprites. Start vanuit de workspace een releasebuild en kies **Performance** in het hoofdmenu om de meting te herhalen.
 
   ```powershell
   cargo run --release -p sprite_example -- --fps unlimited

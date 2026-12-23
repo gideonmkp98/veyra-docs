@@ -66,3 +66,17 @@ De benchmark gebruikt nu [RenderQueue en Renderer](./renderer.md). Voor de verge
 Bij 0 sprites liep vooral de tijd voor schalen op. De mediaan van die stap steeg van 0,2950 naar 0,3608 ms. De schaalcode bleef gelijk. Bij 5.000 sprites varieerde de oude versie tussen 4,5486 en 5,7159 ms. De spreiding maakt een algemene conclusie over snelheidswinst voorbarig.
 
 De meetlus slaat spelcode, interface en presentatie naar het venster over. Gebruik voor de volledige frametijd ook [Performance in sprite_example](./roadmap.md#prestaties-van-de-cpu-renderer-meten).
+
+## Meting in Clover Crossing
+
+De Performance-scène draaide in een Windows x86_64-releasebuild op een AMD Ryzen 7 7800X3D met rustc 1.100.1, een venster van 1440 × 960 fysieke pixels en zonder FPS-limiet. Een tijdelijke meetbuild wisselde tussen de oorspronkelijke `Canvas::draw_sprites_sorted`-lus uit de bewaarde broncode en `RenderQueue::sorted` met `Renderer::render_sprites`. Beide paden gebruikten dezelfde spelcode, sprites en vensterpresentatie.
+
+Per aantal sprites en tekenroute waren er drie runs met telkens twee seconden opwarmen en vier seconden meten. De meting omvat de volledige tijd tussen twee game-updates, inclusief de presentatie van het frame. De tabel toont de medianen.
+
+| Sprites | Oude tekenlus (FPS) | RenderQueue (FPS) | Oude tekenlus (ms) | RenderQueue (ms) |
+| ------: | ------------------: | ----------------: | -----------------: | ---------------: |
+| 0 | 1.022,8 | 1.096,3 | 0,978 | 0,912 |
+| 500 | 332,9 | 294,6 | 3,004 | 3,394 |
+| 5.000 | 45,46 | 45,06 | 21,998 | 22,194 |
+
+Bij 5.000 sprites liggen de medianen ongeveer 0,2 ms uit elkaar. Bij 500 sprites was de RenderQueue in alle drie meetparen trager, met verschillen van ongeveer 0,01 tot 0,48 ms per frame. Bij 0 sprites verschilde de frametijd vooral tussen runs. Deze meting toont geen algemene snelheidswinst aan door de overstap naar RenderQueue.

@@ -80,7 +80,10 @@ Elke game beschrijft zijn pakket in zijn eigen manifest. De Rust-runtime leest d
 
 ```toml
 [features]
-portable = []
+portable = ["gamepad"]
+gamepad = ["veyra/gamepad"]
+imgui = ["veyra/imgui"]
+development = ["imgui"]
 
 [package.metadata.veyra.portable]
 display_name = "Clover Crossing"         # mapnaam en naam van de .app
@@ -105,6 +108,8 @@ credits = ["Sprites: ..."]
 
 De game moet `--snapshot <bestand.png>` ondersteunen. Daarmee rendert de game één beeld en sluit dan af, zonder venster of audioapparaat. Het script test de game op die manier.
 
+Clover Crossing activeert controllerondersteuning via `portable`. De optionele feature `development` bepaalt welke extra functionaliteit de developmentvariant bevat. Bij Clover Crossing is dat het ImGui-paneel onder F10. Andere games kunnen hun eigen ontwikkeltools in `development` opnemen.
+
 ## Bouwen met één commando
 
 Vanaf de projectroot (Python 3.11 of nieuwer, alleen de standaardbibliotheek):
@@ -127,6 +132,18 @@ Het script doet het volgende:
 4. Het maakt een snapshot vanuit een lege werkmap en controleert de PNG-signatuur en de afmetingen. Daarna test het de ontbrekende `required_probe`.
 5. Het maakt de ZIP (op Windows met `zipfile`, op macOS met `ditto`), pakt die opnieuw uit onder `Test spellen/Één dorp` in een tijdelijke map en herhaalt alle controles vanuit een andere werkmap.
 6. Pas daarna vervangt het `target/portable/<executable>-<versie>-<host>.zip` in één stap. Mislukt er iets, dan blijft een eerder archief ongewijzigd en worden de tijdelijke mappen opgeruimd.
+
+### Portable developmentbuild
+
+```powershell
+py -3 tools/portable.py sprite_example --dev
+```
+
+```sh
+python3 tools/portable.py sprite_example --dev
+```
+
+Met `--dev` schakelt Cargo `portable,development` in en gebruikt het script dezelfde pakketcontroles. De ZIP heet `target/portable/CloverCrossing-<versie>-dev-<host>.zip` en pakt uit naar `Clover Crossing Development`. De twee varianten gebruiken standaard hetzelfde saveprofiel. Start de game desgewenst met `--profile <map>` om met aparte testsaves te werken.
 
 De tests van het script zelf draai je met:
 

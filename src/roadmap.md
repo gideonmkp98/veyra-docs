@@ -68,7 +68,7 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
 - [x] [Veyra Tools installeren](./tools.md), [de workspace inrichten](./workspace.md) en [de tools testen](./tools_testing.md) zijn gedocumenteerd.
 - [x] [Portable builds in de praktijk](./portable.md#controle-per-platform) bevestigd op Windows en macOS, inclusief invoer op macOS.
 - [x] [Portable build lokaal bouwen op macOS](./portable.md#controle-per-platform) bevestigd.
-- [ ] [Aanvullende platformcontrole](./portable.md#controle-per-platform) voor portable builds. Leg de resultaten vast per Mac-architectuur (Intel en Apple Silicon). Controleer op schone machines zonder ontwikkeltools de start via Verkenner en Finder, invoer, geluid en het herladen van een save.
+- [ ] [Aanvullende platformcontrole](./portable.md#controle-per-platform) voor portable builds op Windows en macOS met Apple Silicon. Veyra ondersteunt op macOS alleen Apple Silicon; Intel-Macs vallen buiten de ondersteuning en testscope. Controleer op schone machines zonder ontwikkeltools de start via Verkenner en Finder, invoer, geluid en het herladen van een save.
 
 ---
 
@@ -84,7 +84,8 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
   - [x] Windows-build met en zonder de feature.
   - [x] ImGui opent op macOS volgens de praktijktest.
   - [x] Schaal ImGui-layout, tekengebied en muisinvoer mee met de DPI-schaal van het venster.
-  - [ ] Controleer op macOS beide builds, de Command-toets, scrollen, tekstinvoer en weergave op Retina.
+  - [x] Clover Crossing bouwt op macOS met Apple Silicon met en zonder `imgui`.
+  - [ ] Controleer in ImGui op macOS met Apple Silicon de Command-toets, scrollen, tekstinvoer en weergave op Retina.
 - [x] **[2D-particles](./particles.md)** in `particles.rs`
   - Begrensde emitters voor uitbarstingen en doorlopende effecten met versnelling, kleurverloop en cameraschaling.
 - [x] **[2D-belichting en schaduwen](./lighting.md)** in `lighting.rs`
@@ -92,7 +93,7 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
 - [x] **[Gamepads](./gamepad.md)** met optionele Cargo-feature `gamepad`
   - Knoppen in `Binding`, `InputMap` en `Settings`, analoge sticks en triggers.
   - [x] Controllerinvoer bevestigd in een praktijktest.
-  - [ ] Test met fysieke controllers op Windows en macOS, inclusief loskoppelen en opnieuw verbinden.
+  - [ ] Test met fysieke controllers op Windows en macOS met Apple Silicon, inclusief loskoppelen en opnieuw verbinden.
 - [x] **[UI-schaling](./ui.md#de-interface-schalen)** voor widgets, tekstvelden, muisinvoer en scrollgebieden.
 - [x] **[Lokalisatie](./localization.md)** met JSON-taalbestanden, taalkeuze, terugval per tekst en benoemde parameters.
 

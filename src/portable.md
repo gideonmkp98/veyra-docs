@@ -153,15 +153,19 @@ py -3 -m unittest discover -s tools
 
 ## Controle per platform
 
-De portable builds van Clover Crossing werken in de praktijk op Windows en macOS. Op macOS zijn ook het lokaal bouwen van het pakket en de invoer bevestigd. De controle op schone machines en de resultaten per Mac-architectuur staan nog open.
+De portable builds van Clover Crossing werken in de praktijk op Windows en macOS. Op macOS zijn ook het lokaal bouwen van het pakket en de invoer bevestigd. De controle op schone machines staat nog open. Veyra ondersteunt op macOS alleen Apple Silicon; Intel-Macs vallen buiten de ondersteuning en testscope.
 
-Voer op Windows en op elke beoogde Mac-architectuur de bouwopdracht lokaal uit. Met de volgende test controleer je ook het heropenen van instellingen, een handmatige save en de autosave nadat de spelmap is verplaatst. De test gebruikt een eigen tijdelijk profiel.
+Voer op Windows en op macOS met Apple Silicon de bouwopdracht lokaal uit. Met de volgende test controleer je ook het heropenen van instellingen, een handmatige save en de autosave nadat de spelmap is verplaatst. De test gebruikt een eigen tijdelijk profiel.
 
 ```sh
 cargo test -p sprite_example --features portable profile_survives_moving_the_installation
 ```
 
 Test daarna dubbelklikken op een schone machine zonder ontwikkeltools. Pak de ZIP uit en open de game vanuit Verkenner of Finder. Controleer invoer, muziek en de vensterinstellingen. Maak met F3 een herkenbaar profiel en sla met F5 in een leeg vak op. Sluit normaal af, verplaats de hele installatie en laad het vak opnieuw. Controleer de profielnaam en de spelvoortgang. Noteer het besturingssysteem, de processor en het resultaat. De automatische snapshot opent geen venster of audioapparaat.
+
+### Testresultaat op Apple Silicon
+
+Op 24 december 2026 slaagden op een Apple M4 met macOS 27.0 de profieltest na verplaatsing en de volledige pakketcontrole, inclusief snapshots na uitpakken. De uitgepakte arm64-app startte via macOS Launch Services op de ontwikkelmachine. Van de 18 tests van het verpakkingsscript slaagden er 16. De twee overige tests controleren ZIP-namen met accenten: Python leest die namen anders uit de met `ditto` gemaakte testarchieven. De interactieve controle op een schone Mac blijft open.
 
 ## Publiceren
 

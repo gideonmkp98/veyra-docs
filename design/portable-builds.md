@@ -6,7 +6,7 @@ De actuele [handleiding](../src/portable.md) beschrijft de commando’s en de re
 
 ## Opdracht
 
-Maak van `sprite_example` (Clover Crossing) een verplaatsbare game voor Windows en macOS. De speler pakt één archief uit, verplaatst de game desgewenst en start die zonder Cargo, Python, broncode of handmatig assetpad. Bouw en test per besturingssysteem en processorarchitectuur. Gebruik de bestaande projectregels in `AGENTS.md`.
+Maak van `sprite_example` (Clover Crossing) een verplaatsbare game voor Windows en macOS. De speler pakt één archief uit, verplaatst de game desgewenst en start die zonder Cargo, Python, broncode of handmatig assetpad. Bouw en test per ondersteund besturingssysteem en processorarchitectuur. Veyra ondersteunt op macOS alleen Apple Silicon; Intel-Macs vallen buiten de ondersteuning en testscope. Gebruik de bestaande projectregels in `AGENTS.md`.
 
 **Belangrijkste acceptatietest** — Kopieer uitsluitend het uitgepakte pakket naar een willekeurige map buiten de repository. Start vanuit een andere werkmap zonder `--assets`. De game moet een snapshot kunnen maken. Verwijder vervolgens in een wegwerpkopie één vereiste sprite. Diezelfde start moet nu falen, ook op de ontwikkelmachine waar de originele sprite nog staat.
 
@@ -177,7 +177,7 @@ Behoud de bestaande profielmappen op Windows onder `%LOCALAPPDATA%/Veyra/CloverC
 - [x] **A — Engine.** Padfunctie, unit-tests en handboek.
 - [x] **B — Clover Crossing.** Metadata, gamefeature, padkeuze, CLI en handleiding.
 - [x] **C — Bouwtool.** Pakket, ZIP, controles, tests en spelershandleiding.
-- [ ] **D — Verificatie.** Rapporteer per platform en architectuur welke controles echt zijn uitgevoerd, het pad naar elk archief en openstaande punten. Vink de portable regel in `docs/src/roadmap.md` pas af als de vereiste platformcontroles geslaagd zijn.
+- [ ] **D — Verificatie.** Rapporteer per ondersteund platform en architectuur (op macOS alleen Apple Silicon) welke controles echt zijn uitgevoerd, het pad naar elk archief en openstaande punten. Vink de portable regel in `docs/src/roadmap.md` pas af als de vereiste platformcontroles geslaagd zijn.
 
 Voer na implementatie minimaal deze controles uit:
 

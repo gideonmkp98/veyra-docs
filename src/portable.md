@@ -165,7 +165,7 @@ Test daarna dubbelklikken op een schone machine zonder ontwikkeltools. Pak de ZI
 
 ### Testresultaat op Apple Silicon
 
-Op 24 december 2026 slaagden op een Apple M4 met macOS 27.0 de profieltest na verplaatsing en de volledige pakketcontrole, inclusief snapshots na uitpakken. De uitgepakte arm64-app startte via macOS Launch Services op de ontwikkelmachine. Van de 18 tests van het verpakkingsscript slaagden er 16. De twee overige tests controleren ZIP-namen met accenten: Python leest die namen anders uit de met `ditto` gemaakte testarchieven. De interactieve controle op een schone Mac blijft open.
+Op 24 december 2026 slaagden op een Apple M4 met macOS 27.0 de profieltest na verplaatsing en de volledige pakketcontrole, inclusief snapshots na uitpakken. De uitgepakte arm64-app startte via macOS Launch Services op de ontwikkelmachine. Twee tests met accenten in ZIP-bestandsnamen faalden met `ditto` als inpaktool. Met de lokaal geteste wijziging naar `zipfile` voor het inpakken slagen alle 18 tests en slaagt de volledige pakketcontrole opnieuw. De interactieve controle op een schone Mac blijft open.
 
 ## Publiceren
 

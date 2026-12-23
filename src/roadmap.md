@@ -85,7 +85,7 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
   - [x] ImGui opent op macOS volgens de praktijktest.
   - [x] Schaal ImGui-layout, tekengebied en muisinvoer mee met de DPI-schaal van het venster.
   - [x] Clover Crossing bouwt op macOS met Apple Silicon met en zonder `imgui`.
-  - [ ] Controleer in ImGui op macOS met Apple Silicon de Command-toets, scrollen, tekstinvoer en weergave op Retina.
+  - [x] ImGui werkt op macOS met Apple Silicon volgens de interactieve praktijktest.
 - [x] **[2D-particles](./particles.md)** in `particles.rs`
   - Begrensde emitters voor uitbarstingen en doorlopende effecten met versnelling, kleurverloop en cameraschaling.
 - [x] **[2D-belichting en schaduwen](./lighting.md)** in `lighting.rs`
@@ -93,7 +93,8 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
 - [x] **[Gamepads](./gamepad.md)** met optionele Cargo-feature `gamepad`
   - Knoppen in `Binding`, `InputMap` en `Settings`, analoge sticks en triggers.
   - [x] Controllerinvoer bevestigd in een praktijktest.
-  - [ ] Test met fysieke controllers op Windows en macOS met Apple Silicon, inclusief loskoppelen en opnieuw verbinden.
+  - [x] Fysieke controller getest op macOS met Apple Silicon.
+  - [ ] Test met fysieke controllers op Windows en leg loskoppelen en opnieuw verbinden per platform vast.
 - [x] **[UI-schaling](./ui.md#de-interface-schalen)** voor widgets, tekstvelden, muisinvoer en scrollgebieden.
 - [x] **[Lokalisatie](./localization.md)** met JSON-taalbestanden, taalkeuze, terugval per tekst en benoemde parameters.
 

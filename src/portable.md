@@ -153,6 +153,8 @@ py -3 -m unittest discover -s tools
 
 ## Controle per platform
 
+De portable builds van Clover Crossing werken in de praktijk op Windows en macOS. Op macOS zijn ook het lokaal bouwen van het pakket en de invoer bevestigd. De controle op schone machines en de resultaten per Mac-architectuur staan nog open.
+
 Voer op Windows en op elke beoogde Mac-architectuur de bouwopdracht lokaal uit. Met de volgende test controleer je ook het heropenen van instellingen, een handmatige save en de autosave nadat de spelmap is verplaatst. De test gebruikt een eigen tijdelijk profiel.
 
 ```sh

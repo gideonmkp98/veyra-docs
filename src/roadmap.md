@@ -66,7 +66,9 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
 - [x] Integratie in `sprite_example` met schermovergangen, dagcyclus, groeisnelheid, drie opslagvakken, automatisch opslaan, geluid en toetsinstellingen. Zie [het spelprofiel](./save.md#clover-crossing).
 - [x] [Portable builds](./portable.md) op Windows x86_64. De pakkettest controleert de ZIP buiten de repository, Unicode in paden, ontbrekende sprites en beide varianten van `--assets`. De profieltest controleert instellingen, handmatige saves en autosaves na verplaatsing.
 - [x] [Veyra Tools installeren](./tools.md), [de workspace inrichten](./workspace.md) en [de tools testen](./tools_testing.md) zijn gedocumenteerd.
-- [ ] [Platformcontrole](./portable.md#controle-per-platform) voor portable builds. Bouw en test op macOS met Intel en Apple Silicon. Controleer op schone machines zonder ontwikkeltools de start via Verkenner en Finder, invoer, geluid en het herladen van een save.
+- [x] [Portable builds in de praktijk](./portable.md#controle-per-platform) bevestigd op Windows en macOS, inclusief invoer op macOS.
+- [x] [Portable build lokaal bouwen op macOS](./portable.md#controle-per-platform) bevestigd.
+- [ ] [Aanvullende platformcontrole](./portable.md#controle-per-platform) voor portable builds. Leg de resultaten vast per Mac-architectuur (Intel en Apple Silicon). Controleer op schone machines zonder ontwikkeltools de start via Verkenner en Finder, invoer, geluid en het herladen van een save.
 
 ---
 

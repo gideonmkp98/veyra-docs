@@ -153,7 +153,7 @@ py -3 -m unittest discover -s tools
 
 ## Controle per platform
 
-De portable builds van Clover Crossing werken in de praktijk op Windows en macOS. Op macOS zijn ook het lokaal bouwen van het pakket en de invoer bevestigd. De controle op schone machines staat nog open. Veyra ondersteunt op macOS alleen Apple Silicon; Intel-Macs vallen buiten de ondersteuning en testscope.
+De portable builds van Clover Crossing werken in de praktijk op Windows en macOS. Op een schone Mac met Apple Silicon zijn starten via Finder, invoer, geluid en het herladen van een save gecontroleerd. Ook het lokaal bouwen van het pakket is bevestigd. De controle op een schone Windows-machine zonder ontwikkeltools staat nog open. Veyra ondersteunt op macOS alleen Apple Silicon; Intel-Macs vallen buiten de ondersteuning en testscope.
 
 Voer op Windows en op macOS met Apple Silicon de bouwopdracht lokaal uit. Met de volgende test controleer je ook het heropenen van instellingen, een handmatige save en de autosave nadat de spelmap is verplaatst. De test gebruikt een eigen tijdelijk profiel.
 

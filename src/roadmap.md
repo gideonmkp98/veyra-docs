@@ -68,7 +68,8 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
 - [x] [Veyra Tools installeren](./tools.md), [de workspace inrichten](./workspace.md) en [de tools testen](./tools_testing.md) zijn gedocumenteerd.
 - [x] [Portable builds in de praktijk](./portable.md#controle-per-platform) bevestigd op Windows en macOS, inclusief invoer op macOS.
 - [x] [Portable build lokaal bouwen op macOS](./portable.md#controle-per-platform) bevestigd.
-- [ ] [Aanvullende platformcontrole](./portable.md#controle-per-platform) voor portable builds op Windows en macOS met Apple Silicon. Veyra ondersteunt op macOS alleen Apple Silicon; Intel-Macs vallen buiten de ondersteuning en testscope. Controleer op schone machines zonder ontwikkeltools de start via Verkenner en Finder, invoer, geluid en het herladen van een save.
+- [x] [Portable build op een schone Mac met Apple Silicon](./portable.md#controle-per-platform) gecontroleerd op starten via Finder, invoer, geluid en het herladen van een save.
+- [ ] [Portable build op een schone Windows-machine](./portable.md#controle-per-platform) controleren zonder ontwikkeltools. Test starten via Verkenner, invoer, geluid en het herladen van een save.
 
 ---
 
@@ -94,7 +95,7 @@ Met [assets en atlassen](./assets.md), [spriteweergave](./sprites.md), [sprite-a
   - Knoppen in `Binding`, `InputMap` en `Settings`, analoge sticks en triggers.
   - [x] Controllerinvoer bevestigd in een praktijktest.
   - [x] Fysieke controller getest op macOS met Apple Silicon.
-  - [ ] Test met fysieke controllers op Windows en leg loskoppelen en opnieuw verbinden per platform vast.
+  - [x] Fysieke controller getest op Windows. Loskoppelen en opnieuw verbinden gecontroleerd per platform.
 - [x] **[UI-schaling](./ui.md#de-interface-schalen)** voor widgets, tekstvelden, muisinvoer en scrollgebieden.
 - [x] **[Lokalisatie](./localization.md)** met JSON-taalbestanden, taalkeuze, terugval per tekst en benoemde parameters.
 

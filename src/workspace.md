@@ -49,7 +49,22 @@ cargo check --locked -p sprite_example --features portable
 
 Voor Clover Crossing moet de engine `veyra::paths::resource_dir()` aanbieden. Het gamemanifest moet zowel de feature `portable` als de tabel `[package.metadata.veyra.portable]` bevatten. Controleer bij een ontbrekende feature eerst de versies van de game en engine. Alleen het bouwscript bijwerken voegt die onderdelen niet toe.
 
-De documentatietests van de engine lezen de hoofdstukken uit de naastgelegen map `docs/src/`. Houd die map op dezelfde plek wanneer je de tests van de hele workspace draait.
+De documentatietests van de engine zoeken het handboek in de naastgelegen map `docs/src/`. Staat je checkout in `veyra-docs/`, dan gebruiken ze `veyra-docs/src/` als `docs/src/` ontbreekt. Draai vanuit de projectroot de tests en Clippy.
+
+```sh
+cargo test --workspace
+cargo clippy --workspace --all-targets
+```
+
+Krijgen bestandstests op Windows `Access is denied` in de tijdelijke map? Gebruik dan voor de testrun een schrijfbare map in de workspace. Voer dit vanuit de projectroot uit in een aparte PowerShell-sessie.
+
+```powershell
+$testTemp = Join-Path (Get-Location).Path ('target\test-temp-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $testTemp -Force | Out-Null
+$env:TEMP = $testTemp
+$env:TMP = $testTemp
+cargo test --workspace
+```
 
 ## Wijzigingen beheren
 

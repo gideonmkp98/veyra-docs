@@ -122,6 +122,7 @@ De overstap naar centrale spriteweergave maakt het mogelijk om alle games tegeli
 
 GPU-versnelling via **`wgpu`** (DirectX 12 / Vulkan op Windows, Metal op macOS) is een vast einddoel van Veyra:
 
+- [ ] **GPU-proef in `examples/wgpu_probe/`** — Open een `winit`-venster, teken een pixel-art sprite met `wgpu` en controleer op Windows en Apple Silicon of schaling en transparantie goed blijven bij het vergroten en verkleinen van het venster. Gebruik de [software-renderer](./renderer.md) als referentie voor de tekenvolgorde.
 - [ ] GPU-atlas voor letters op basis van `TextLayout` en `FontId` zodra de GPU-backend beschikbaar is.
 - [ ] **`wgpu` Render-backend** — Hardware-versnelde 2D/2.5D pipeline voor sprites, tilemaps, vormen en UI achter dezelfde handle-gebaseerde API (`TextureId`, `Sprite`, `Color`), met behoud van de software-`Canvas` als lichte referentie/fallback.
 - [ ] **Custom 2D Shaders & Post-processing (WGSL)** — Eigen shaders voor belichting, water, wind, bloom, schaduwen en scherm-effecten.
